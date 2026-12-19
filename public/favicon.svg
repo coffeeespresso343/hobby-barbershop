@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <clipPath id="pole"><rect x="10" y="3" width="12" height="26" rx="6" /></clipPath>
+  </defs>
+  <rect width="32" height="32" fill="#F4EFE3" />
+  <g clip-path="url(#pole)">
+    <rect x="10" y="3" width="12" height="26" fill="#F4EFE3" />
+    <path fill="#542228" d="M10 6l12 6v4L10 10zM10 14l12 6v4l-12-6zM10 22l12 6v4l-12-6z" />
+  </g>
+  <rect x="10" y="3" width="12" height="26" rx="6" fill="none" stroke="#542228" stroke-width="2" />
+</svg>
