@@ -12,3 +12,24 @@ export interface GalleryItem {
   caption: string;
   alt: string;
 }
+
+export interface BusinessHour {
+  weekday: number; // 0 = Sun, ... , 6 = Sat
+  isClosed: boolean;
+  opensAt: string;
+  closesAt: string;
+}
+
+export interface ShopInfo {
+  name: string;
+  city: string;
+  addressLines: string[];
+  phone: string;
+  email: string;
+  facebookUrl: string | null;
+  tiktokURL: string | null;
+  heroImageUrl: string | null;
+  aboutImageUrl: string | null;
+  timezone: string;
+  currency: string;
+}

@@ -30,7 +30,7 @@ export function buttonStyles({
   className,
 }: StyleOptions = {}): string {
   return cn(
-    "inline-flex rounded-full items-center gap-2 font-display font-medium uppercase tracking-[0.14rem]",
+    "inline-flex rounded-full items-center gap-2 font-display font-medium  tracking-[0.14rem]",
     "transition-colors duration-300 ease-soft active:scale-98",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity:50",
     variants[variant],

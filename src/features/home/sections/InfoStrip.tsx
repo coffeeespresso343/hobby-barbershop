@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/cn";
 
 const InfoStrip = () => {
   const items = [
@@ -15,7 +16,7 @@ const InfoStrip = () => {
             key={item}
             className="label-mono flex items-center gap-3 text-espresso"
           >
-            <span className="size-1.5 shrink-0 rotate-45 bg-burgundy" />
+            <span className={cn("size-1.5 shrink-0 rotate-45 bg-burgundy")} />
             {item}
           </li>
         ))}

@@ -1,6 +1,7 @@
 import { ButtonLink } from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { formatCurrency } from "@/lib/format";
 import type { Service } from "@/types/content";
 import { Link } from "react-router-dom";
 
@@ -32,14 +33,13 @@ const ServicesSection = ({ services }: Props) => {
               <Reveal delay={i * 80}>
                 <Link
                   to={`/book?service=${s.id}`}
-                  className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 py-7"
+                  className="grid group grid-cols-[1fr_auto] gap-x-6 gap-y-2 py-7"
                 >
                   <h3 className="display-md transition-all duration-300 ease-soft group-hover:translate-x-1 group-hover:text-burgundy">
                     {s.name}
                   </h3>
                   <p className="font-display text-2xl font-medium text-burgundy">
-                    {s.price}
-                    <span className="label-mono">MMK</span>
+                    {formatCurrency(s.price)}
                   </p>
                   <p className="max-w-md text-muted">{s.description}</p>
                   <p className="label-mono self-end justify-self-end text-muted">

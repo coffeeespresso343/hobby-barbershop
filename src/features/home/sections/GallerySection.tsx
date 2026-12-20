@@ -1,7 +1,6 @@
-import { Photo } from "@/components/ui/Photo";
 import Reveal from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { cn } from "@/lib/cn";
+import GalleryGrid from "@/features/gallery/GalleryGrid";
 import type { GalleryItem } from "@/types/content";
 import { Link } from "react-router-dom";
 
@@ -25,24 +24,7 @@ const GallerySection = ({ items }: Props) => {
           </Link>
         </Reveal>
 
-        <ul className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:grid-cols-3">
-          {items.map((item, index) => (
-            <li key={item.id} className={cn(index % 3 === 1 && "md:mt-12")}>
-              <figure>
-                <Photo
-                  src={item.imageUrl}
-                  alt={item.alt}
-                  label={`Photo: ${item.caption}`}
-                  className="aspect-[3/4] w-full"
-                />
-                <figcaption className="label-mono mt-3 flex justify-between gap-4 text-muted">
-                  <span>No. {String(index + 1).padStart(2, "0")}</span>
-                  <span>{item.caption}</span>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
+        <GalleryGrid items={items} />
       </div>
     </section>
   );

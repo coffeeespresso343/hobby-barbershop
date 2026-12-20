@@ -104,7 +104,7 @@ const Navbar = () => {
                     end={item.to === "/"}
                     className={({ isActive }) =>
                       cn(
-                        "display-md block py-5",
+                        "display-lg text-xl block py-5",
                         isActive ? "text-burgundy" : "text-expresso",
                       )
                     }
@@ -115,7 +115,7 @@ const Navbar = () => {
               ))}
             </ul>
 
-            <ButtonLink to="/book" size="lg" className="mt-8 w-full">
+            <ButtonLink to="/book" size="lg" className="mt-8 ">
               Book a chair
             </ButtonLink>
           </nav>

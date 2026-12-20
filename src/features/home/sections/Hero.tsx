@@ -38,7 +38,7 @@ const Hero = ({ imageUrl }: HeroProps) => {
               Book a chair
             </ButtonLink>
             <ButtonLink to="/services" variant="outlineLight" size="lg">
-              See services
+              See Services
             </ButtonLink>
           </div>
         </Reveal>

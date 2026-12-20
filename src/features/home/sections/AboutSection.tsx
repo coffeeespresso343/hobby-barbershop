@@ -15,7 +15,7 @@ const AboutSection = ({ imageUrl }: Props) => {
           src={imageUrl}
           alt="The inside of Hobby Barbershop"
           label="Hobby shop interior photo"
-          className="aspect-[4/5] w-full"
+          className="aspect-[4/3] w-full"
         />
 
         <div>

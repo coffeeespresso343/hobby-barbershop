@@ -36,11 +36,11 @@ export function Photo({
     src && src === failedSrc ? "Photo unavailable" : label;
 
   return (
-    <div ref={ref} className={cn("relative", className)}>
+    <div ref={ref} className={cn("relative ", className)}>
       <div
         data-revealed={inView}
         className={cn(
-          "group absolute inset-0 overflow-hidden bg-beige",
+          "group absolute inset-0 rounded-2xl overflow-hidden bg-beige",
           "[clip-path:inset(0_0_100%_0)] transition-[clip-path] duration-[1100ms] ease-soft",
           "data-[revealed=true]:[clip-path:inset(0)]",
         )}

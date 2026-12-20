@@ -22,11 +22,11 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   name: "Hobby Barbershop",
-  shortName: "H",
+  shortName: "Hobby",
   city: "South Dagon Tsp., Yangon",
-  addressLines: ["Si Pan Road", "South Dagon"],
-  phone: "09-123456789",
-  email: "hobby@gamil.com",
+  addressLines: ["No-123, Si Pan Road", "Kone Pa Day Thar Bus Stop"],
+  phone: "09-688499217",
+  email: "phyosanlin146283@gamil.com",
   openDays: "Every days open",
   hours: [
     { days: "Monday to Friday", hours: "8:30 AM to 8:00 PM" },

@@ -1,4 +1,6 @@
 import type { GalleryItem, Service } from "@/types/content";
+import hero from "@/assets/hero/hero-1.jpg";
+const url = hero.toString();
 
 export const sampleServices: Service[] = [
   {
@@ -28,43 +30,43 @@ export const sampleServices: Service[] = [
 export const sampleGallery: GalleryItem[] = [
   {
     id: "g1",
-    imageUrl: null,
+    imageUrl: url,
     caption: "Textured crop",
     alt: "A textured crop haircut",
   },
   {
     id: "g2",
-    imageUrl: null,
+    imageUrl: url,
     caption: "Clasic taper",
     alt: "A classic taper haircut",
   },
   {
     id: "g3",
-    imageUrl: null,
+    imageUrl: url,
     caption: "Skin fade",
     alt: "A skin fade haircut",
   },
   {
     id: "g4",
-    imageUrl: null,
+    imageUrl: url,
     caption: "Side part",
     alt: "A side part haircut",
   },
   {
     id: "g5",
-    imageUrl: null,
+    imageUrl: url,
     caption: "Hot towel shave",
     alt: "A hot towel shave",
   },
   {
     id: "g6",
-    imageUrl: null,
+    imageUrl: url,
     caption: "Beard line-up",
     alt: "A sharp beard line-up",
   },
 ];
 
 export const sampleImags = {
-  hero: null as string | null,
-  about: null as string | null,
+  hero: url,
+  about: url,
 };
