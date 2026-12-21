@@ -27,7 +27,7 @@ export interface ShopInfo {
   phone: string;
   email: string;
   facebookUrl: string | null;
-  tiktokURL: string | null;
+  tiktokUrl: string | null;
   heroImageUrl: string | null;
   aboutImageUrl: string | null;
   timezone: string;

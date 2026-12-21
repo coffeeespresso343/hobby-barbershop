@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import ServiceList from "@/features/services/ServiceList";
 
 const ServicesPage = () => {
   return (
@@ -16,7 +17,7 @@ const ServicesPage = () => {
       </section>
       <section className="bg-cream py-16 md:py-24">
         <div className="container-page max-w-4xl">
-          <p>TO RENDER ServiceList Component</p>
+          <ServiceList />
           <ButtonLink to="/book" className="mt-12">
             Book a chair
           </ButtonLink>

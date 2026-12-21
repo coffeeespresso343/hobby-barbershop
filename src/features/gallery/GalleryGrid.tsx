@@ -1,15 +1,38 @@
 import { Photo } from "@/components/ui/Photo";
 import { cn } from "@/lib/cn";
-import type { GalleryItem } from "@/types/content";
+import { useGalleryItems } from "../shop/querys";
+import {
+  EmptyNotice,
+  ErrorNotice,
+  SkeletonBlock,
+} from "@/components/ui/AsyncState";
 
 const GRID = "mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:grid-cols-3";
 
-interface Props {
-  items: GalleryItem[];
-}
+const GalleryGrid = ({ limit }: { limit?: number }) => {
+  const { data, isPending, isError, refetch } = useGalleryItems();
 
-const GalleryGrid = ({ items }: Props) => {
-  const data = items;
+  if (isPending)
+    return (
+      <div className={GRID}>
+        {Array.from({ length: limit ?? 6 }, (_, i) => (
+          <SkeletonBlock key={i} className="aspect-[4/4] rounded-2xl w-full" />
+        ))}
+      </div>
+    );
+  if (isError)
+    return (
+      <div className="mt-14">
+        <ErrorNotice what="photos" onRetry={() => void refetch()} />
+      </div>
+    );
+  if (data.length === 0)
+    return (
+      <div className="mt-14">
+        <EmptyNotice>New photos are on the way.</EmptyNotice>
+      </div>
+    );
+
   return (
     <ul className={GRID}>
       {data.map((item, index) => (

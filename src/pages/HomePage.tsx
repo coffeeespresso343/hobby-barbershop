@@ -1,24 +1,22 @@
 import Hero from "@/features/home/sections/Hero";
-import hero from "@/assets/hero/hero-1.jpg";
 import InfoStrip from "@/features/home/sections/InfoStrip";
 import ServicesSection from "@/features/home/sections/ServicesSection";
 import AboutSection from "@/features/home/sections/AboutSection";
 import GallerySection from "@/features/home/sections/GallerySection";
 import BookingCta from "@/features/home/sections/BookingCta";
-import {
-  sampleGallery,
-  sampleImags,
-  sampleServices,
-} from "@/features/home/simpleData";
+import { sampleServices } from "@/features/home/simpleData";
+import { useShopInfo } from "@/features/shop/querys";
 
 const HomePage = () => {
+  const shop = useShopInfo();
+
   return (
     <>
-      <Hero imageUrl={hero} />
+      <Hero imageUrl={shop.heroImageUrl} />
       <InfoStrip />
       <ServicesSection services={sampleServices} />
-      <AboutSection imageUrl={sampleImags.about} />
-      <GallerySection items={sampleGallery} />
+      <AboutSection imageUrl={shop.aboutImageUrl} />
+      <GallerySection />
       <BookingCta />
     </>
   );

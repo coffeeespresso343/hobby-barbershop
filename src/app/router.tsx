@@ -1,5 +1,10 @@
 import Layout from "@/components/layout/Layout";
+import { GuestOnly, RequiredAuth, RequiredRole } from "@/features/auth/Guards";
 import AboutPage from "@/pages/AboutPage";
+import AdminPage from "@/pages/auth/AdminPage";
+import DashboardPage from "@/pages/auth/DashboardPage";
+import LoginPage from "@/pages/auth/LoginPage";
+import RegisterPage from "@/pages/auth/RegisterPage";
 import BookingPage from "@/pages/BookingPage";
 import GalleryPage from "@/pages/GalleryPage";
 import HomePage from "@/pages/HomePage";
@@ -28,6 +33,7 @@ const routes: RouteObject[] = [
       { path: "visit", element: <VisitPage /> },
       { path: "book", element: <BookingPage /> },
       { path: "preview", element: <Preview /> },
+      { path: "dashboard", element: <DashboardPage /> },
 
       ...(import.meta.env.DEV
         ? [
@@ -44,6 +50,22 @@ const routes: RouteObject[] = [
         : []),
 
       { path: "*", element: <NotFoundPage /> },
+    ],
+  },
+  {
+    element: <GuestOnly />,
+    children: [
+      { path: "login", element: <LoginPage /> },
+      { path: "register", element: <RegisterPage /> },
+    ],
+  },
+  {
+    element: <RequiredAuth />,
+    children: [
+      {
+        element: <RequiredRole role="admin" />,
+        children: [{ path: "admin", element: <AdminPage /> }],
+      },
     ],
   },
 ];

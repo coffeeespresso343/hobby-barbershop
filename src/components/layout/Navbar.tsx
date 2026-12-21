@@ -6,8 +6,9 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useEffect, useState } from "react";
 import { useScroll } from "@/hooks/useScroll";
+import AccountLinks from "./AccountLinks";
 
-const DESKTOP_BREAKPOINT = 768;
+const DESKTOP_BREAKPOINT = 1024;
 
 const Navbar = () => {
   const scrolled = useScroll();
@@ -51,7 +52,7 @@ const Navbar = () => {
       <div className="container-page flex items-center justify-between gap-6">
         <Logo />
 
-        <nav className="hidden md:block">
+        <nav className="hidden lg:block">
           <ul className="flex items-center gap-10">
             {navItems.map((item) => (
               <li key={item.to}>
@@ -74,16 +75,17 @@ const Navbar = () => {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
-          <div className="hidden md:inline-flex">
-            <ButtonLink to="/book" className="md:inline-flex">
+        <div className="flex items-center gap-6">
+          <AccountLinks layout="desktop" />
+          <div className="hidden lg:inline-flex">
+            <ButtonLink to="/book" className="lg:inline-flex">
               Book a chair
             </ButtonLink>
           </div>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex size-11 items-center justify-center text-burgundy md:hidden"
+            className="inline-flex size-11 items-center justify-center text-burgundy lg:hidden"
           >
             {open ? <X /> : <Menu />}
           </button>
@@ -93,7 +95,7 @@ const Navbar = () => {
       {open ? (
         <div
           id="mobile-nav"
-          className="absolute inset-x-0 top-full h-[calc(100dvh-100%)] overflow-y-auto border-t border-line bg-cream md:hidden"
+          className="absolute inset-x-0 top-full h-[calc(100dvh-100%)] overflow-y-auto border-t border-line bg-cream lg:hidden"
         >
           <nav className="container-page py-8">
             <ul className="flex flex-col">
@@ -118,6 +120,8 @@ const Navbar = () => {
             <ButtonLink to="/book" size="lg" className="mt-8 ">
               Book a chair
             </ButtonLink>
+
+            <AccountLinks layout="mobile" />
           </nav>
         </div>
       ) : null}

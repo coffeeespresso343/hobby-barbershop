@@ -1,13 +1,9 @@
 import Reveal from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import GalleryGrid from "@/features/gallery/GalleryGrid";
-import type { GalleryItem } from "@/types/content";
 import { Link } from "react-router-dom";
 
-interface Props {
-  items: GalleryItem[];
-}
-const GallerySection = ({ items }: Props) => {
+const GallerySection = () => {
   return (
     <section className="bg-cream py-24 md:py-32">
       <div className="container-page">
@@ -24,7 +20,7 @@ const GallerySection = ({ items }: Props) => {
           </Link>
         </Reveal>
 
-        <GalleryGrid items={items} />
+        <GalleryGrid limit={6} />
       </div>
     </section>
   );

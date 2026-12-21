@@ -1,13 +1,17 @@
-import { siteConfig } from "@/config/site";
+import { summarizeOpenDays } from "@/features/shop/hours";
+import { useBusinessHours, useShopInfo } from "@/features/shop/querys";
 import { cn } from "@/lib/cn";
 
 const InfoStrip = () => {
+  const shop = useShopInfo();
+  const { data: hours } = useBusinessHours();
   const items = [
-    siteConfig.city,
+    shop.name,
     "Cuts & Wash",
     "Independent Barbershop",
-    siteConfig.openDays,
-  ];
+    hours ? summarizeOpenDays(hours) : "",
+  ].filter(Boolean);
+
   return (
     <section className="border-y border-line bg-beige">
       <ul className="container-page grid grid-cols-1 gap-x-8 gap-y-3 py-5 sm:grid-cols-2 lg:flex lg:justify-between">

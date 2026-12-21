@@ -1,6 +1,5 @@
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import GalleryGrid from "@/features/gallery/GalleryGrid";
-import { sampleGallery } from "@/features/home/simpleData";
 
 const GalleryPage = () => {
   return (
@@ -17,7 +16,7 @@ const GalleryPage = () => {
 
       <section className="bg-cream pb-24 md:pb-32">
         <div className="container-page">
-          <GalleryGrid items={sampleGallery} />
+          <GalleryGrid />
         </div>
       </section>
     </>
