@@ -32,4 +32,11 @@ export interface ShopInfo {
   aboutImageUrl: string | null;
   timezone: string;
   currency: string;
+  bookingWindowDays: number;
+}
+
+export interface Barber {
+  id: string;
+  name: string;
+  bio: string;
 }

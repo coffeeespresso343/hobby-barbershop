@@ -1,4 +1,5 @@
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { useAvailableSlots } from "@/features/booking/queries";
 import { supabase } from "@/lib/supabase";
 import { useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";

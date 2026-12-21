@@ -47,6 +47,7 @@ function toShopInfo(row: Row<"shop_settings">): ShopInfo {
     aboutImageUrl: getMediaUrl(row.about_image_path),
     timezone: row.timezone,
     currency: row.currency || DEFAULT_CURRENCY,
+    bookingWindowDays: row.booking_window_days,
   };
 }
 
@@ -62,13 +63,14 @@ export const fallbackShopInfo: ShopInfo = {
   aboutImageUrl: null,
   timezone: "UTC",
   currency: DEFAULT_CURRENCY,
+  bookingWindowDays: 0,
 };
 
 async function fetchShopInfo() {
   const { data, error } = await supabase
     .from("shop_settings")
     .select(
-      "id,shop_name, city,address_line1, address_line2, phone, email, tiktok_url, facebook_url, hero_image_path,about_image_path, timezone,currency",
+      "id,shop_name, city,address_line1, address_line2, phone, email, tiktok_url, facebook_url, hero_image_path, about_image_path, timezone,currency, booking_window_days",
     )
     .maybeSingle();
 
@@ -79,7 +81,7 @@ async function fetchShopInfo() {
 async function fetchBusinsessHour(): Promise<BusinessHour[]> {
   const { data, error } = await supabase
     .from("business_hours")
-    .select("weekday,is_closed,opens_at,closes_at")
+    .select("weekday, is_closed, opens_at, closes_at")
     .order("weekday");
 
   if (error) throw error;

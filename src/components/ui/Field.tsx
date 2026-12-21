@@ -113,3 +113,38 @@ export function FormMessage({
     </div>
   );
 }
+
+interface TextAreaFieldProps extends Omit<ComponentProps<"textarea">, "id"> {
+  label: string;
+  hint?: string;
+}
+
+export function TextAreaField({
+  label,
+  hint,
+  className,
+  ...rest
+}: TextAreaFieldProps) {
+  const id = useId();
+  const hintId = `${id}-hint`;
+
+  return (
+    <div>
+      <label htmlFor={id}>{label}</label>
+      <textarea
+        id={id}
+        className={cn(
+          "mt-2 block min-h-24 w-full resize-y border border-line bg-cream px-4 py-3 text-espresso placeholder:text-muted/70",
+          "transition-colors duration-200 hover:border-espresso/50",
+          className,
+        )}
+        {...rest}
+      />
+      {hint && (
+        <p id={hintId} className="mt-2 text-sm text-muted">
+          {hint}
+        </p>
+      )}
+    </div>
+  );
+}

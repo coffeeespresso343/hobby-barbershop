@@ -31,7 +31,6 @@ const routes: RouteObject[] = [
       { path: "about", element: <AboutPage /> },
       { path: "gallery", element: <GalleryPage /> },
       { path: "visit", element: <VisitPage /> },
-      { path: "book", element: <BookingPage /> },
       { path: "preview", element: <Preview /> },
       { path: "dashboard", element: <DashboardPage /> },
 
@@ -62,6 +61,7 @@ const routes: RouteObject[] = [
   {
     element: <RequiredAuth />,
     children: [
+      { path: "book", element: <BookingPage /> },
       {
         element: <RequiredRole role="admin" />,
         children: [{ path: "admin", element: <AdminPage /> }],
