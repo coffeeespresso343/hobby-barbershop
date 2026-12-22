@@ -16,24 +16,28 @@ const Footer = () => {
   const telHref = shop.phone.replace(/[^\d+]/g, "");
   const SOCIAL_LINKS = [
     {
+      id: "social-tt",
       value: "Phyo San Linn",
       href: shop.tiktokUrl,
       icon: siTiktok,
     },
     {
+      id: "social-fb",
       value: "Phyo San Linn",
       href: shop.facebookUrl,
       icon: siFacebook,
     },
     {
+      id: "social-ig",
       value: "Phyo San Linn",
-      href: "https://www.instagram.com/",
+      href: shop.tiktokUrl,
       icon: siInstagram,
     },
 
     {
+      id: "social-tg",
       value: "Phyo San Linn",
-      href: "https://t.me/@hobbybarbershop",
+      href: shop.tiktokUrl,
       icon: siTelegram,
     },
   ];
@@ -124,7 +128,7 @@ const Footer = () => {
               className={`${columnBody} flex gap-2 items-center justify-between`}
             >
               {SOCIAL_LINKS.map((l) => (
-                <li key={l.href}>
+                <li key={l.id}>
                   <a
                     href={l.href}
                     target="_blank"

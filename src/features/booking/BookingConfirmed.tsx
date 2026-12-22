@@ -1,7 +1,7 @@
 import { Button, ButtonLink } from "@/components/ui/Button";
 import type { Barber, Service } from "@/types/content";
 import { Check } from "lucide-react";
-import { addMinutes, formatLongDate, formatSlotTime, zoneLabel } from "./time";
+import { addMinutes, formatLongDate, formatSlotTime } from "./time";
 import { formatCurrency } from "@/lib/format";
 
 export interface ConfirmedBooking {
@@ -26,10 +26,12 @@ const BookingConfirmed = ({
 }: BookingConfirmedProps) => {
   const { service, barber, date, slot } = booking;
   return (
-    <section className="mx-auto max-w-2xl border border-line bg-beige p-8 sm:p-12">
-      <span className="inline-flex size-12 items-center justify-center bg-burgundy text-cream">
-        <Check size={32} />
-      </span>
+    <section className="mx-auto max-w-2xl rounded-2xl border border-line bg-beige p-8 sm:p-12">
+      <div className="flex justify-center">
+        <span className="inline-flex size-12 rounded-xl items-center justify-center bg-burgundy text-cream">
+          <Check size={32} />
+        </span>
+      </div>
 
       <h2 className="display-lg mt-6">You are booked</h2>
       <p className="mt-4 text-muted">
@@ -48,9 +50,9 @@ const BookingConfirmed = ({
                 timeZone,
               )}
             </span>
-            <span className="block text-sm text-muted">
+            {/* <span className="block text-sm text-muted">
               {zoneLabel(timeZone)}
-            </span>
+            </span> */}
           </dd>
         </div>
         <div className="flex justify-between gap-6 border-b border-line py-3">
@@ -61,8 +63,10 @@ const BookingConfirmed = ({
         </div>
       </dl>
       <div className="mt-8 flex flex-wrap gap-3">
-        <ButtonLink to="/dashboard">View my appointment</ButtonLink>
-        <Button onClick={onBookAnother} variant="secondary">
+        <ButtonLink to="/dashboard" className="w-full">
+          View my appointment
+        </ButtonLink>
+        <Button onClick={onBookAnother} variant="secondary" className="w-full">
           Book another
         </Button>
       </div>

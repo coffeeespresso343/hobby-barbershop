@@ -134,7 +134,7 @@ export function TextAreaField({
       <textarea
         id={id}
         className={cn(
-          "mt-2 block min-h-24 w-full resize-y border border-line bg-cream px-4 py-3 text-espresso placeholder:text-muted/70",
+          "mt-2 block min-h-24 w-full text-[13px] rounded-2xl resize-y border border-line bg-cream px-4 py-3 text-espresso placeholder:text-muted/70",
           "transition-colors duration-200 hover:border-espresso/50",
           className,
         )}

@@ -33,6 +33,11 @@ export interface ShopInfo {
   timezone: string;
   currency: string;
   bookingWindowDays: number;
+
+  /**
+   * Customers can cancel online until this many minutes before the start.
+   */
+  cancelCutoffMinutes: number;
 }
 
 export interface Barber {

@@ -9,7 +9,6 @@ import BookingPage from "@/pages/BookingPage";
 import GalleryPage from "@/pages/GalleryPage";
 import HomePage from "@/pages/HomePage";
 import NotFoundPage from "@/pages/NotFoundPage";
-import Preview from "@/pages/Preview";
 import ServicesPage from "@/pages/ServicesPage";
 import StyleGuidePage from "@/pages/StyleGuidePage";
 import VisitPage from "@/pages/VisitPage";
@@ -22,35 +21,18 @@ const SupabaseCheckPage = lazy(() =>
   })),
 );
 
-const routes: RouteObject[] = [
-  {
-    element: <Layout />,
-    children: [
-      { index: true, element: <HomePage /> },
-      { path: "services", element: <ServicesPage /> },
-      { path: "about", element: <AboutPage /> },
-      { path: "gallery", element: <GalleryPage /> },
-      { path: "visit", element: <VisitPage /> },
-      { path: "preview", element: <Preview /> },
-      { path: "dashboard", element: <DashboardPage /> },
+const publicRoutes: RouteObject[] = [
+  { index: true, element: <HomePage /> },
+  { path: "services", element: <ServicesPage /> },
+  { path: "about", element: <AboutPage /> },
+  { path: "gallery", element: <GalleryPage /> },
+  { path: "visit", element: <VisitPage /> },
+];
 
-      ...(import.meta.env.DEV
-        ? [
-            { path: "styleguid", element: <StyleGuidePage /> },
-            {
-              path: "dev",
-              element: (
-                <Suspense fallback={null}>
-                  <SupabaseCheckPage />
-                </Suspense>
-              ),
-            },
-          ]
-        : []),
-
-      { path: "*", element: <NotFoundPage /> },
-    ],
-  },
+/**
+ * Only for sigined out visotors: Signed in people are sent to dashboard.
+ */
+const guestRoutes: RouteObject[] = [
   {
     element: <GuestOnly />,
     children: [
@@ -58,14 +40,47 @@ const routes: RouteObject[] = [
       { path: "register", element: <RegisterPage /> },
     ],
   },
+];
+
+const memberRoutes: RouteObject[] = [
   {
     element: <RequiredAuth />,
     children: [
       { path: "book", element: <BookingPage /> },
+      { path: "dashboard", element: <DashboardPage /> },
+
+      // Admins only. Everyone else sees a 'Staff only' page.
       {
         element: <RequiredRole role="admin" />,
         children: [{ path: "admin", element: <AdminPage /> }],
       },
+    ],
+  },
+];
+
+const devRoutes: RouteObject[] = import.meta.env.DEV
+  ? [
+      { path: "styleguide", element: <StyleGuidePage /> },
+      {
+        path: "dev",
+        element: (
+          <Suspense fallback={null}>
+            <SupabaseCheckPage />
+          </Suspense>
+        ),
+      },
+    ]
+  : [];
+
+const routes: RouteObject[] = [
+  {
+    element: <Layout />,
+    children: [
+      ...publicRoutes,
+      ...guestRoutes,
+      ...memberRoutes,
+      ...devRoutes,
+      { path: "*", element: <NotFoundPage /> },
     ],
   },
 ];

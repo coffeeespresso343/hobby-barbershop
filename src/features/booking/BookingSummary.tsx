@@ -44,7 +44,7 @@ const BookingSummary = ({
   const complete =
     service !== null && barber !== null && date !== null && slot !== null;
   return (
-    <aside className="border border-line bg-beige p-6 sm:p-8">
+    <aside className="border border-line rounded-2xl bg-beige p-6 sm:p-8">
       <h2 className="display-md">Your booking</h2>
       <dl className="mt-6 space-y-1">
         <Row label="Service">{service ? service.name : NO_CHOSEN}</Row>
@@ -59,7 +59,7 @@ const BookingSummary = ({
                 timeZone,
               )}
               <span className="block text-sm text-muted">
-                {service.durationMinutes} min, {zoneLabel(timeZone)}
+                {service.durationMinutes} min
               </span>
             </>
           ) : (

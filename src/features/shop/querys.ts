@@ -1,5 +1,5 @@
 import { siteConfig } from "@/config/site";
-import type { Database } from "@/lib/database";
+import type { Database } from "@/types/database";
 import { DEFAULT_CURRENCY } from "@/lib/format";
 import { getMediaUrl } from "@/lib/media";
 import { supabase } from "@/lib/supabase";
@@ -48,6 +48,7 @@ function toShopInfo(row: Row<"shop_settings">): ShopInfo {
     timezone: row.timezone,
     currency: row.currency || DEFAULT_CURRENCY,
     bookingWindowDays: row.booking_window_days,
+    cancelCutoffMinutes: row.cancel_cutoff_minutes,
   };
 }
 
@@ -64,6 +65,7 @@ export const fallbackShopInfo: ShopInfo = {
   timezone: "UTC",
   currency: DEFAULT_CURRENCY,
   bookingWindowDays: 0,
+  cancelCutoffMinutes: 0,
 };
 
 async function fetchShopInfo() {

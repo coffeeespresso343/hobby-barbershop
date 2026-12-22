@@ -35,7 +35,7 @@ const TimePicker = ({
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
         <span className="sr-only">Loading available times</span>
         {Array.from({ length: 8 }, (_, i) => (
-          <SkeletonBlock key={i} className="h-12" />
+          <SkeletonBlock key={i} className="h-12 rounded-lg" />
         ))}
       </div>
     );

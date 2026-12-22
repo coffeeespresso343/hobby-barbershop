@@ -4,10 +4,12 @@ import { cn } from "@/lib/cn";
 import { LogIn, LogOut, ShieldCheck, UserCog } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button, ButtonLink } from "../ui/Button";
+import { useToast } from "../toast/toastContext";
 
 const AccountLinks = ({ layout }: { layout: "desktop" | "mobile" }) => {
   const { status, isAdmin } = useAuth();
   const navigate = useNavigate();
+  const toast = useToast();
 
   const link = cn(
     layout === "desktop"
@@ -16,7 +18,13 @@ const AccountLinks = ({ layout }: { layout: "desktop" | "mobile" }) => {
   );
 
   const onSignOut = () => {
-    void signOut().then(() => navigate("/", { replace: true }));
+    void signOut().then(
+      () => {
+        navigate("/", { replace: true });
+        toast.success("You are logged out.");
+      },
+      () => toast.error("We could not log you out. Please try again."),
+    );
   };
 
   const items =

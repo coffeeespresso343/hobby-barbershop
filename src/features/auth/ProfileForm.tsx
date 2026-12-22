@@ -6,10 +6,12 @@ import { profileSchema, type ProfileValues } from "./schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader } from "lucide-react";
 import { useUpdateProfile } from "./profile";
+import { useToast } from "@/components/toast/toastContext";
 
 const ProfileForm = () => {
   const { user, profile } = useAuth();
   const update = useUpdateProfile();
+  const toast = useToast();
 
   const {
     register,
@@ -26,8 +28,18 @@ const ProfileForm = () => {
 
   const onSubmit = handleSubmit((values) => {
     update.mutate(values, {
-      onSuccess: (saved) =>
-        reset({ fullName: saved.fullName, phone: saved.phone }),
+      onSuccess: (saved) => {
+        reset({
+          fullName: saved.fullName,
+          phone: saved.phone,
+        });
+        toast.success("Your details are saved.");
+      },
+      onError: () => {
+        toast.error(
+          "Failed to update details. Please check your connection and try again.",
+        );
+      },
     });
   });
 

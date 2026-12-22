@@ -7,8 +7,10 @@ import { registerSchema, type RegisterValues } from "./schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { friendlyAuthError, signUp } from "./authApi";
 import { Link } from "react-router-dom";
+import { useToast } from "@/components/toast/toastContext";
 
 const RegisterFrom = () => {
+  const toast = useToast();
   const [formError, setFormError] = useState<string | null>(null);
   const [checkEmail, setCheckEmail] = useState<string | null>(null);
 
@@ -32,8 +34,14 @@ const RegisterFrom = () => {
     try {
       const needsConfirmation = await signUp(values);
       if (needsConfirmation) setCheckEmail(values.email);
+      else {
+        toast.success("Welcome to Hobby Barbershop", {
+          title: "Account created successfully. Welcome to Hobby Barbershop.",
+        });
+      }
     } catch (error) {
       setFormError(friendlyAuthError(error));
+      toast.error("Failed to create account.");
     }
   });
 
@@ -60,6 +68,7 @@ const RegisterFrom = () => {
       <TextField
         label="Full name"
         autoComplete="name"
+        placeholder="Enter your full name"
         {...register("fullName")}
         error={errors.fullName?.message}
       />
@@ -68,6 +77,7 @@ const RegisterFrom = () => {
         type="tel"
         autoComplete="tel"
         inputMode="tel"
+        placeholder="09-123456789"
         hint="Helps the reach you about a book."
         {...register("phone")}
         error={errors.phone?.message}
@@ -77,6 +87,7 @@ const RegisterFrom = () => {
         type="email"
         autoComplete="email"
         inputMode="email"
+        placeholder="you@example.com"
         {...register("email")}
         error={errors.email?.message}
       />
@@ -84,12 +95,14 @@ const RegisterFrom = () => {
         label="Password"
         autoComplete="new-password"
         hint="At least 8 characters"
+        placeholder="Enter your password"
         {...register("password")}
         error={errors.password?.message}
       />
       <PasswordField
         label="Repeat password"
         autoComplete="new-password"
+        placeholder="Confirm your password"
         {...register("confirmPassword")}
         error={errors.confirmPassword?.message}
       />

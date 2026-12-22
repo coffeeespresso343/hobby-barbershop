@@ -17,8 +17,10 @@ import TimePicker from "@/features/booking/TimePicker";
 import BookingSummary from "./BookingSummary";
 import type { ConfirmedBooking } from "./BookingConfirmed";
 import BookingConfirmed from "./BookingConfirmed";
-import { bookingErrorCode } from "./errors";
+import { bookingErrorCode, bookingErrorMessage } from "./errors";
 import Reveal from "@/components/ui/Reveal";
+import { useToast } from "@/components/toast/toastContext";
+import BarberCard from "./BarberCard";
 
 interface StepProps {
   index: string;
@@ -47,6 +49,7 @@ function Step({ index, title, hint, disabled = false, children }: StepProps) {
 }
 
 const BookingFlow = () => {
+  const toast = useToast();
   const [searchParams] = useSearchParams();
 
   const services = useServices();
@@ -138,10 +141,12 @@ const BookingFlow = () => {
         onSuccess: () => {
           setConfirmed({ service, barber, date, slot });
           // toast later 'Your booking is comfirmed.
+          toast.success("Your booking is confirmed.");
         },
         onError: (error) => {
           const code = bookingErrorCode(error);
           // toste later (bookingErrorMessage(code))
+          toast.error(bookingErrorMessage(code));
 
           // The chosen time is gone, so make the customer pick again.
           if (code === "slot_unavailable" || code === "customer_overlap")
@@ -154,7 +159,7 @@ const BookingFlow = () => {
   return (
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div className="lg:col-span-7">
-        <Step index="1" title="Choose a service">
+        <Step index="01" title="Choose a service">
           <div className="grid gap-3">
             {serviceList.map((s) => (
               <RadioCard
@@ -183,9 +188,9 @@ const BookingFlow = () => {
           </div>
         </Step>
 
-        <Step index="2" title="Choose your barber" disabled={!service}>
+        <Step index="02" title="Choose your barber" disabled={!service}>
           <div className="grid gap-3 sm:grid-cols-2">
-            {barberList.map((b) => (
+            {barberList.map((b, i) => (
               <RadioCard
                 key={b.id}
                 name="booking-barber"
@@ -197,16 +202,13 @@ const BookingFlow = () => {
                 }}
                 className="p-5 pr-10"
               >
-                <span className="display-md block">{b.name}</span>
-                {b.bio && (
-                  <span className="mt-1 block text-muted">{b.bio}</span>
-                )}
+                <BarberCard name={b.name} isOwner={i === 0} bio={b.bio} />
               </RadioCard>
             ))}
           </div>
         </Step>
         <Step
-          index="3"
+          index="03"
           title="Pick a day"
           disabled={!service || !barber}
           hint="Days the shop is closed cannot be chosen."
@@ -223,7 +225,7 @@ const BookingFlow = () => {
           />
         </Step>
         <Step
-          index="4"
+          index="04"
           title="Pick a time"
           disabled={!service || !barber || !date}
           hint={`Times are in shop time (${zoneLabel(timezone)})`}
@@ -244,7 +246,7 @@ const BookingFlow = () => {
       </div>
 
       <div className="lg:col-span-5">
-        <div className="lg:sticky lg:top-10">
+        <div className="lg:sticky lg:top-18">
           <BookingSummary
             service={service}
             barber={barber}

@@ -1,3 +1,5 @@
+import { useToast } from "@/components/toast/toastContext";
+import { Button } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { useAvailableSlots } from "@/features/booking/queries";
 import { supabase } from "@/lib/supabase";
@@ -77,8 +79,18 @@ export function SupabaseCheckPage() {
     queryFn: fetchSession,
   });
 
+  const toast = useToast();
+
   return (
     <div className="container-page space-y-8 py-16 md:py-24">
+      <Button onClick={() => toast.info("Toast info")}>Toast Info</Button>
+      <Button
+        onClick={() => toast.success("Toast success", { title: "Toast title" })}
+      >
+        Toast Success
+      </Button>
+      <Button onClick={() => toast.error("Toast error")}>Toast Error</Button>
+
       <header>
         <SectionLabel>Development Test</SectionLabel>
         <h2 className="display-lg mt-4">Supabase Test</h2>

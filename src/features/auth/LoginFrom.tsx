@@ -6,8 +6,10 @@ import { useForm } from "react-hook-form";
 import { loginSchema, type LoginValues } from "./schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { friendlyAuthError, signIn } from "./authApi";
+import { useToast } from "@/components/toast/toastContext";
 
 const LoginFrom = () => {
+  const toast = useToast();
   const [formError, setFormError] = useState<string | null>(null);
 
   const {
@@ -23,8 +25,12 @@ const LoginFrom = () => {
     setFormError(null);
     try {
       await signIn(values);
+      toast.success("Welcome back to Hobby Barbershop", {
+        title: "Login successful",
+      });
     } catch (error) {
       setFormError(friendlyAuthError(error));
+      toast.error("Failed to login.");
     }
   });
 
@@ -36,12 +42,14 @@ const LoginFrom = () => {
         type="email"
         autoComplete="email"
         inputMode="email"
+        placeholder="you@example.com"
         {...register("email")}
         error={errors.email?.message}
       />
       <PasswordField
         label="Password"
         autoComplete="current-password"
+        placeholder="Enter your password"
         {...register("password")}
         error={errors.password?.message}
       />
