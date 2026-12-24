@@ -5,7 +5,7 @@ import {
   SkeletonBlock,
 } from "../../components/ui/AsyncState";
 import RadioCard from "./RadioCard";
-import { formatLongDate, formatSlotTime } from "@/features/booking/time";
+import { formatSlotTime } from "@/features/booking/time";
 
 interface TimePickerProps {
   barberId: string;

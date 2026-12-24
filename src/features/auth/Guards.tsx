@@ -4,11 +4,15 @@ import { useAuth } from "./authContext";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ButtonLink } from "@/components/ui/Button";
 import { safeRedirect } from "./redirect";
+import { Loader } from "lucide-react";
 
 export function AuthLoading() {
   return (
     <div className="container-page flex min-h-[60vh] items-center py-20">
-      <p className="label-mono text-muted">Checking your account...</p>
+      <p className="label-mono flex gap-2 text-muted">
+        <Loader size={16} className="animate-spin" />
+        Checking your account...
+      </p>
     </div>
   );
 }

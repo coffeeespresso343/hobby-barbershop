@@ -1,5 +1,5 @@
 import Reveal from "@/components/ui/Reveal";
-import { useServices } from "../shop/querys";
+import { useService, useShopInfo } from "../shop/querys";
 import { Link } from "react-router-dom";
 import { formatCurrency } from "@/lib/format";
 import {
@@ -9,7 +9,8 @@ import {
 } from "@/components/ui/AsyncState";
 
 const ServiceList = ({ limit }: { limit?: number }) => {
-  const { data, isPending, isError, refetch } = useServices();
+  const { data, isPending, isError, refetch } = useService();
+  const shop = useShopInfo();
 
   if (isPending) return <LoadingRows rows={4} />;
   if (isError)
@@ -37,7 +38,7 @@ const ServiceList = ({ limit }: { limit?: number }) => {
                 {service.name}
               </h3>
               <p className="font-display text-2xl font-medium text-burgundy">
-                {formatCurrency(service.price)}
+                {formatCurrency(service.price, { currency: shop.currency })}
               </p>
               <p className="max-w-md text-muted">{service.description}</p>
               <p className="label-mono self-end justify-self-end text-muted">

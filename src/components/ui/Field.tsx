@@ -130,7 +130,10 @@ export function TextAreaField({
 
   return (
     <div>
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={id} className="label-mono text-espresso">
+        {label}
+      </label>
+
       <textarea
         id={id}
         className={cn(

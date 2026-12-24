@@ -1,7 +1,7 @@
 import Layout from "@/components/layout/Layout";
+import { LoadingRows } from "@/components/ui/AsyncState";
 import { GuestOnly, RequiredAuth, RequiredRole } from "@/features/auth/Guards";
 import AboutPage from "@/pages/AboutPage";
-import AdminPage from "@/pages/auth/AdminPage";
 import DashboardPage from "@/pages/auth/DashboardPage";
 import LoginPage from "@/pages/auth/LoginPage";
 import RegisterPage from "@/pages/auth/RegisterPage";
@@ -18,6 +18,13 @@ import { createBrowserRouter, type RouteObject } from "react-router-dom";
 const SupabaseCheckPage = lazy(() =>
   import("@/pages/SupabaseCheckPage").then((module) => ({
     default: module.SupabaseCheckPage,
+  })),
+);
+
+// Only admins ever open this, so customers never download the admin code.
+const AdminPage = lazy(() =>
+  import("@/pages/auth/AdminPage").then((module) => ({
+    default: module.AdminPage,
   })),
 );
 
@@ -52,7 +59,22 @@ const memberRoutes: RouteObject[] = [
       // Admins only. Everyone else sees a 'Staff only' page.
       {
         element: <RequiredRole role="admin" />,
-        children: [{ path: "admin", element: <AdminPage /> }],
+        children: [
+          {
+            path: "admin",
+            element: (
+              <Suspense
+                fallback={
+                  <div className="container-page py-24">
+                    <LoadingRows rows={3} />
+                  </div>
+                }
+              >
+                <AdminPage />
+              </Suspense>
+            ),
+          },
+        ],
       },
     ],
   },

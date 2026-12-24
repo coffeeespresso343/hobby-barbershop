@@ -1,6 +1,6 @@
 import type { Barber, Service } from "@/types/content";
 import type { ReactNode } from "react";
-import { addMinutes, formatLongDate, formatSlotTime, zoneLabel } from "./time";
+import { addMinutes, formatLongDate, formatSlotTime } from "./time";
 import { formatCurrency } from "@/lib/format";
 import { Button } from "@/components/ui/Button";
 import { TextAreaField } from "@/components/ui/Field";

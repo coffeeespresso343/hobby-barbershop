@@ -14,7 +14,7 @@ export function isValidCurrency(currency: string): boolean {
   return minorUnitDigit(currency) !== null;
 }
 
-export function minorUnitDigit(currency: string): number | null {
+export function minorUnitDigitx(currency: string): number | null {
   const code = currency.toUpperCase();
   const cached = digitsCache.get(code);
   if (cached !== undefined) return cached;
@@ -25,6 +25,33 @@ export function minorUnitDigit(currency: string): number | null {
       currency: code,
     }).resolvedOptions().maximumFractionDigits;
     if (digits === undefined) return null;
+
+    digitsCache.set(code, digits);
+    return digits;
+  } catch {
+    return null;
+  }
+}
+export function minorUnitDigit(currency: string): number | null {
+  const code = currency.trim().toUpperCase();
+
+  if (code === "MMK") {
+    digitsCache.set(code, 0);
+    return 0;
+  }
+
+  if (!/^[A-Z]{3}$/.test(code)) return null;
+
+  const cached = digitsCache.get(code);
+  if (cached !== undefined) return cached;
+
+  try {
+    const digits = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: code,
+    }).resolvedOptions().maximumFractionDigits;
+
+    if (typeof digits !== "number") return null;
 
     digitsCache.set(code, digits);
     return digits;

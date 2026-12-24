@@ -36,12 +36,14 @@ const RegisterFrom = () => {
       if (needsConfirmation) setCheckEmail(values.email);
       else {
         toast.success("Welcome to Hobby Barbershop", {
-          title: "Account created successfully. Welcome to Hobby Barbershop.",
+          title: "Account created successfully.",
         });
       }
     } catch (error) {
       setFormError(friendlyAuthError(error));
-      toast.error("Failed to create account.");
+      toast.error("Failed to create account.", {
+        title: "Failed to create account!",
+      });
     }
   });
 

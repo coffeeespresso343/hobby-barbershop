@@ -2,7 +2,7 @@ export type AppointmentStatus =
   | "confirmed"
   | "cancelled"
   | "completed"
-  | "now_show";
+  | "no_show";
 
 export interface Appointment {
   id: string;
@@ -13,5 +13,8 @@ export interface Appointment {
   notes: string;
   serviceName: string;
   barberName: string;
+  /**
+   * Decided by the database clock and the shop's cancellation cutoff.
+   */
   canCancel: boolean;
 }

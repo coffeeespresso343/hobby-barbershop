@@ -42,7 +42,7 @@ export function ErrorNotice({
 
 export function EmptyNotice({ children }: { children: ReactNode }) {
   return (
-    <p className="border border-dashed border-line p-6 text-muted">
+    <p className="border-2 rounded-xl border-dashed border-line p-6 text-muted">
       {children}
     </p>
   );

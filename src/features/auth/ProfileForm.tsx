@@ -8,7 +8,7 @@ import { Loader } from "lucide-react";
 import { useUpdateProfile } from "./profile";
 import { useToast } from "@/components/toast/toastContext";
 
-const ProfileForm = () => {
+const ProfileForm = ({ onCancel }: { onCancel: () => void }) => {
   const { user, profile } = useAuth();
   const update = useUpdateProfile();
   const toast = useToast();
@@ -34,6 +34,7 @@ const ProfileForm = () => {
           phone: saved.phone,
         });
         toast.success("Your details are saved.");
+        onCancel();
       },
       onError: () => {
         toast.error(
@@ -69,16 +70,22 @@ const ProfileForm = () => {
         error={errors.phone?.message}
       />
 
-      <Button type="submit" disabled={update.isPending || !isDirty}>
-        {update.isPending ? (
-          <>
-            <Loader size={14} className="animate-spin" />
-            Updating...
-          </>
-        ) : (
-          "Update details"
-        )}
-      </Button>
+      <div className="flex items-end justify-end gap-4">
+        <Button onClick={onCancel} variant="secondary">
+          Cancel
+        </Button>
+
+        <Button type="submit" disabled={update.isPending || !isDirty}>
+          {update.isPending ? (
+            <>
+              <Loader size={14} className="animate-spin" />
+              Updating...
+            </>
+          ) : (
+            "Update details"
+          )}
+        </Button>
+      </div>
     </form>
   );
 };

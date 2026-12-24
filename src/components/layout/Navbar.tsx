@@ -45,7 +45,7 @@ const Navbar = () => {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b bg-cream transition-[padding,border-color] duration-300 ease-soft",
+        "sticky top-0 z-50 border-b bg-cream transition-[,border-color] duration-400 ease-soft",
         scrolled || open ? "border-line py-3" : "border-transparent py-5",
       )}
     >

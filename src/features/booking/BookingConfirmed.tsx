@@ -3,6 +3,7 @@ import type { Barber, Service } from "@/types/content";
 import { Check } from "lucide-react";
 import { addMinutes, formatLongDate, formatSlotTime } from "./time";
 import { formatCurrency } from "@/lib/format";
+import kpaylogo from "@/assets/kpay-logo.webp";
 
 export interface ConfirmedBooking {
   service: Service;
@@ -59,6 +60,15 @@ const BookingConfirmed = ({
           <dt className="label-mono text-muted">Price</dt>
           <dd className="font-display text-2xl text-burgundy">
             {formatCurrency(service.price, { currency })}
+          </dd>
+        </div>
+        <div className="flex justify-between gap-6 border-b border-line py-3">
+          <dt className="label-mono text-muted">Pay</dt>
+          <dd className="flex items-center gap-2">
+            <span className="inline-flex size-9 text-xs text-muted items-center justify-center rounded-sm bg-cream/60">
+              Cash
+            </span>
+            <img src={kpaylogo} alt="Kbzpay-logo" className="size-10" />
           </dd>
         </div>
       </dl>

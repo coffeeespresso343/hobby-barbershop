@@ -6,6 +6,7 @@ import {
   ErrorNotice,
   SkeletonBlock,
 } from "@/components/ui/AsyncState";
+import { getMediaUrl } from "@/lib/media";
 
 const GRID = "mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:grid-cols-3";
 
@@ -37,17 +38,26 @@ const GalleryGrid = ({ limit }: { limit?: number }) => {
     <ul className={GRID}>
       {data.map((item, index) => (
         <li key={item.id} className={cn(index % 3 === 1 && "md:mt-12")}>
-          <figure>
+          <figure className="group relative overflow-hidden">
             <Photo
-              src={item.imageUrl}
+              src={getMediaUrl(item.imageUrl)}
               alt={item.alt}
               label={`Photo: ${item.caption}`}
-              className="aspect-[4/4] w-full"
+              className="aspect-[4/4] w-full transition-transform duration-700 group-hover:scale-105"
             />
 
-            <figcaption className="label-mono mt-3 flex justify-between gap-4 text-muted">
-              <span>No. {String(index + 1).padStart(2, "0")}</span>
-              <span>{item.caption}</span>
+            {/* Gradient overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t rounded-2xl from-black/70 via-transparent to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-100" />
+
+            {/* Caption */}
+            <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 sm:p-5">
+              <span className="label-mono text-white/60">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+
+              <span className="display-md font-display text-cream">
+                {item.caption}
+              </span>
             </figcaption>
           </figure>
         </li>

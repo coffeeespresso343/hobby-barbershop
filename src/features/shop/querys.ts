@@ -64,15 +64,15 @@ export const fallbackShopInfo: ShopInfo = {
   aboutImageUrl: null,
   timezone: "UTC",
   currency: DEFAULT_CURRENCY,
-  bookingWindowDays: 0,
-  cancelCutoffMinutes: 0,
+  bookingWindowDays: 30,
+  cancelCutoffMinutes: 120,
 };
 
 async function fetchShopInfo() {
   const { data, error } = await supabase
     .from("shop_settings")
     .select(
-      "id,shop_name, city,address_line1, address_line2, phone, email, tiktok_url, facebook_url, hero_image_path, about_image_path, timezone,currency, booking_window_days",
+      "id,shop_name, city, address_line1, address_line2, phone, email, tiktok_url, facebook_url, hero_image_path, about_image_path, timezone, currency, booking_window_days, cancel_cutoff_minutes",
     )
     .maybeSingle();
 
@@ -116,7 +116,7 @@ async function fetchServices(): Promise<Service[]> {
 async function fetchGallery(limit?: number): Promise<GalleryItem[]> {
   let query = supabase
     .from("gallery_items")
-    .select("id, image_path,caption, alt")
+    .select("id, image_path, caption, alt")
     .eq("is_published", true)
     .order("sort_order")
     .order("created_at", { ascending: false });
@@ -147,7 +147,7 @@ export const useBusinessHours = () =>
     staleTime: SHOP_STALE_MS,
   });
 
-export const useServices = () =>
+export const useService = () =>
   useQuery({
     queryKey: queryKeys.services,
     queryFn: fetchServices,

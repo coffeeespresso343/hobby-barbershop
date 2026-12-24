@@ -1,7 +1,7 @@
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { cn } from "@/lib/cn";
 import { useState, type ReactNode } from "react";
-import { useBusinessHours, useServices, useShopSettings } from "../shop/querys";
+import { useBusinessHours, useService, useShopSettings } from "../shop/querys";
 import { formatCurrency } from "@/lib/format";
 import { useSearchParams } from "react-router-dom";
 import RadioCard from "@/features/booking/RadioCard";
@@ -52,7 +52,7 @@ const BookingFlow = () => {
   const toast = useToast();
   const [searchParams] = useSearchParams();
 
-  const services = useServices();
+  const services = useService();
   const barbers = useBarbers();
   const hours = useBusinessHours();
   const book = useBookAppointment();
