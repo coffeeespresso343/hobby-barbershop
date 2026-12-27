@@ -6,7 +6,7 @@ import { getMediaUrl } from "@/lib/media";
 import { Button } from "@/components/ui/Button";
 import { ImagePlus, Loader } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { removeImage, uploadImage } from "@/lib/mediaUpload";
+import { prepareImage, removeImage, uploadImage } from "@/lib/mediaUpload";
 import { saveErrorMessage } from "../shared";
 
 interface SlotProps {
@@ -27,14 +27,27 @@ function ImageSlot({ label, hint, path, column }: SlotProps) {
     setBusy(true);
     let uploaded: string | null = null;
     try {
-      uploaded = await uploadImage("site", file);
+      uploaded = await uploadImage("site", await prepareImage(file));
+
       await save.mutateAsync({ [column]: uploaded });
       void removeImage(path);
       toast.success(`${label} updated.`);
     } catch (error) {
+      console.error("IMAGE UPLOAD ERROR:", error);
+
+      if (error && typeof error === "object") {
+        console.error("ERROR DETAILS:", {
+          name: "name" in error ? error.name : undefined,
+          message: "message" in error ? error.message : undefined,
+          statusCode: "statusCode" in error ? error.statusCode : undefined,
+          error: "error" in error ? error.error : undefined,
+        });
+      }
+
       void removeImage(uploaded);
+
       toast.error(
-        error instanceof Error && /JPG|5 MB|empty/.test(error.message)
+        error instanceof Error
           ? error.message
           : saveErrorMessage(error, "image"),
       );
@@ -87,7 +100,7 @@ function ImageSlot({ label, hint, path, column }: SlotProps) {
           <input
             id={inputId}
             type="file"
-            accept="image/jpeg,image/jpg,image/webp,image/avif"
+            accept="image/jpeg,image/png,image/webp,image/avif"
             disabled={busy}
             className="sr-only"
             onChange={(e) => {

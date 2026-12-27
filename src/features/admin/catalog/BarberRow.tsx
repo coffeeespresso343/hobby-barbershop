@@ -3,7 +3,9 @@ import { ActiveBadge, ConfirmDelete } from "../AdminUi";
 import { useDeleteBarber, type AdminBarber } from "./queries";
 import { saveErrorMessage } from "../shared";
 import { cn } from "@/lib/cn";
-import { PencilLine, User } from "lucide-react";
+import { PencilLine } from "lucide-react";
+import { Thumb } from "../gallery/Thumb";
+import { getMediaUrl } from "@/lib/media";
 
 interface Props {
   barber: AdminBarber;
@@ -21,9 +23,11 @@ const BarberRow = ({ barber, onEdit }: Props) => {
         barber.isActive ? "bg-cream" : "bg-cream/60",
       )}
     >
-      <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-burgundy">
-        <User className="size-8 text-cream" />
-      </span>
+      <Thumb
+        src={getMediaUrl(barber.photoPath)}
+        alt={barber.photoPath ? `Photo of ${barber.name}` : ""}
+        className="aspect-[4/5] w-20 shrink-0"
+      />
 
       <div className="min-w-0 flex-1">
         <h3 className={cn("display-md", !barber.isActive && "text-muted")}>
@@ -46,7 +50,7 @@ const BarberRow = ({ barber, onEdit }: Props) => {
               name={barber.name}
               pending={remove.isPending}
               onConfirm={() =>
-                remove.mutate(barber.id, {
+                remove.mutate(barber, {
                   onSuccess: () => {
                     toast.success("Barber deleted successfully.");
                   },

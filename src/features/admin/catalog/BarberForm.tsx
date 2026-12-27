@@ -8,6 +8,7 @@ import { TextAreaField, TextField } from "@/components/ui/Field";
 import { CheckboxField } from "@/components/ui/Control";
 import { Button } from "@/components/ui/Button";
 import { Loader } from "lucide-react";
+import { BarberPhoto } from "./BarberPhoto";
 
 interface Props {
   barber?: AdminBarber;
@@ -50,6 +51,13 @@ const BarberForm = ({ barber, onDone }: Props) => {
 
   return (
     <form onSubmit={onSubmit} className="space-y-5">
+      {barber ? (
+        <BarberPhoto barber={barber} />
+      ) : (
+        <p className="text-sm text-muted">
+          Save the barber first, then edit to add a photo.
+        </p>
+      )}
       <TextField
         label="Name"
         error={errors.name?.message}

@@ -4,6 +4,8 @@ export const ADMIN_KEYS = {
   all: ["all"] as const,
   appointments: (from: string, to: string) =>
     ["admin", "appointments", from, to] as const,
+  analytics: (from: string, to: string) =>
+    ["admin", "analytics", from, to] as const,
   services: ["admin", "services"] as const,
   barbers: ["admin", "barbers"] as const,
   hours: ["admin", "hours"] as const,
@@ -13,19 +15,20 @@ export const ADMIN_KEYS = {
 
 export function useRefreshAfterWrite() {
   const queryClient = useQueryClient();
-  return () => {
-    void queryClient.invalidateQueries({
-      queryKey: ADMIN_KEYS.all,
-    });
 
-    for (const key of ["service", "barbers", "gallery", "shop", "slots"]) {
-      void queryClient.invalidateQueries({
-        queryKey: [key],
-      });
-    }
+  return async () => {
+    await Promise.all([
+      queryClient.invalidateQueries({
+        queryKey: ADMIN_KEYS.all,
+      }),
+      ...["service", "barbers", "gallery", "shop", "slots"].map((key) =>
+        queryClient.invalidateQueries({
+          queryKey: [key],
+        }),
+      ),
+    ]);
   };
 }
-
 /**
  * Postgres error code,
  * @param error

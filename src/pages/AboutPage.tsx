@@ -119,11 +119,22 @@ export const AboutPage = () => {
             ) : null}
             <ul className="grid gap-x-12 gap-y-10 md:grid-cols-2">
               {(barbers.data ?? []).map((barber) => (
-                <li key={barber.id} className="border-t border-line pt-6">
-                  <h3 className="display-md">{barber.name}</h3>
-                  {barber.bio ? (
-                    <p className="mt-3 max-w-md text-muted">{barber.bio}</p>
-                  ) : null}
+                <li
+                  key={barber.id}
+                  className="grid grid-cols-[7rem_1fr] gap-6 border-t border-line pt-6"
+                >
+                  <Photo
+                    src={barber.photoUrl}
+                    alt={`Photo of ${barber.name}`}
+                    label="No photo yet"
+                    className="aspect-[4/5] w-full"
+                  />
+                  <div className="min-w-0">
+                    <h3 className="display-md">{barber.name}</h3>
+                    {barber.bio ? (
+                      <p className="mt-3 max-w-md text-muted">{barber.bio}</p>
+                    ) : null}
+                  </div>
                 </li>
               ))}
             </ul>

@@ -14,6 +14,29 @@ export {
 
 export type { MediaFolder } from "@/lib/imageRules";
 
+export async function prepareImage(file: File): Promise<File> {
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch {
+    throw new Error("Couldn't read this photo. Please choose a JPG or PNG.");
+  }
+
+  const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, "image/jpeg", 0.85),
+  );
+  if (!blob) throw new Error("Couldn't convert this photo to JPG.");
+
+  return new File([blob], "photo.jpg", { type: "image/jpeg" });
+}
+
 export async function uploadImage(
   folder: MediaFolder,
   file: File,

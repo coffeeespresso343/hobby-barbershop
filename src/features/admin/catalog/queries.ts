@@ -2,6 +2,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { ADMIN_KEYS, useRefreshAfterWrite } from "../shared";
 import { supabase } from "@/lib/supabase";
 import type { Database } from "@/types/database";
+import { removeImage } from "@/lib/mediaUpload";
 
 type ServiceInsert = Database["public"]["Tables"]["services"]["Insert"];
 type BarberInsert = Database["public"]["Tables"]["barbers"]["Insert"];
@@ -19,6 +20,7 @@ export interface AdminService {
 export interface AdminBarber {
   id: string;
   name: string;
+  photoPath: string | null;
   bio: string;
   isActive: boolean;
   sortOrder: number;
@@ -56,7 +58,7 @@ export function useAdminBarbers() {
     queryFn: async (): Promise<AdminBarber[]> => {
       const { data, error } = await supabase
         .from("barbers")
-        .select("id, name, bio, is_active, sort_order")
+        .select("id, name, photo_path, bio, is_active, sort_order")
         .order("sort_order")
         .order("name");
 
@@ -65,6 +67,7 @@ export function useAdminBarbers() {
       return data.map((r) => ({
         id: r.id,
         name: r.name,
+        photoPath: r.photo_path ?? null,
         bio: r.bio,
         isActive: r.is_active,
         sortOrder: r.sort_order,
@@ -139,18 +142,36 @@ export function useSaveBarber() {
   });
 }
 
-export function useDeleteBarber() {
+export function useSetBarberPhoto() {
   const refresh = useRefreshAfterWrite();
   return useMutation({
-    mutationFn: async (id: string) => {
+    mutationFn: async (vars: { id: string; photoPath: string | null }) => {
       const { data, error } = await supabase
         .from("barbers")
-        .delete()
-        .eq("id", id)
+        .update({ photo_path: vars.photoPath })
+        .eq("id", vars.id)
         .select("id");
 
       if (error) throw error;
       assertChanged(data);
+    },
+    onSettled: refresh,
+  });
+}
+
+export function useDeleteBarber() {
+  const refresh = useRefreshAfterWrite();
+  return useMutation({
+    mutationFn: async (barbar: AdminBarber) => {
+      const { data, error } = await supabase
+        .from("barbers")
+        .delete()
+        .eq("id", barbar.id)
+        .select("id");
+
+      if (error) throw error;
+      assertChanged(data);
+      await removeImage(barbar.photoPath);
     },
 
     onSettled: refresh,

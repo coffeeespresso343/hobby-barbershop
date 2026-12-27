@@ -23,7 +23,8 @@ export function validateImageFile(file: {
 export function newMediaPath(
   folder: MediaFolder,
   mime: string,
-  id: string = crypto.randomUUID(),
+  id: string = globalThis.crypto?.randomUUID?.() ??
+    `${Date.now()}-${Math.random().toString(36).slice(2)}`,
 ): string {
   return `${folder}/${id}.${EXTENTIONS[mime] ?? "jpg"}`;
 }
