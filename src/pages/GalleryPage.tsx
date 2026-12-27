@@ -1,7 +1,7 @@
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import GalleryGrid from "@/features/gallery/GalleryGrid";
 
-const GalleryPage = () => {
+export const GalleryPage = () => {
   return (
     <>
       <section className="border-b border-line bg-beige py-20 md:py-28">
@@ -22,5 +22,3 @@ const GalleryPage = () => {
     </>
   );
 };
-
-export default GalleryPage;

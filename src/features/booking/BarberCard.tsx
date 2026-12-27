@@ -1,17 +1,16 @@
-import { User } from "lucide-react";
+import BarberAvatar from "./BarberAvatar";
 
 interface Props {
   name: string;
+  photoUrl: string | null;
   isOwner: boolean;
   bio?: string;
 }
 
-const BarberCard = ({ name, isOwner, bio }: Props) => {
+const BarberCard = ({ name, photoUrl, isOwner, bio }: Props) => {
   return (
     <div className="flex min-w-0 items-start gap-4">
-      <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-burgundy">
-        <User className="size-8 text-cream" />
-      </span>
+      <BarberAvatar name={name} src={photoUrl} />
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">

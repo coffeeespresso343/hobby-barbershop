@@ -1,7 +1,203 @@
-import React from "react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ButtonLink } from "@/components/ui/Button";
+import { ErrorNotice, LoadingRows } from "@/components/ui/AsyncState";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { zoneLabel } from "@/features/booking/time";
+import { groupBusinessHours, openStatus } from "@/features/shop/hours";
+import { cn } from "@/lib/cn";
+import { useBusinessHours, useShopInfo } from "@/features/shop/querys";
 
-const VisitPage = () => {
-  return <div>VisitPage</div>;
+function telHref(phone: string): string {
+  return phone.replace(/[^\d+]/g, "");
+}
+
+export const VisitPage = () => {
+  const shop = useShopInfo();
+  const hours = useBusinessHours();
+
+  const address = [...shop.addressLines, shop.city].filter(Boolean);
+  const mapsUrl = address.length
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name}, ${address.join(", ")}`)}`
+    : null;
+
+  const mapsEmbedUrl =
+    "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d238.65685884103837!2d96.22820921076124!3d16.850660416428916!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2smm!4v1798179908826!5m2!1sen!2smm";
+  const status = hours.data ? openStatus(hours.data, shop.timezone) : null;
+  const social = [
+    { label: "TikTok", href: shop.tiktokUrl },
+    { label: "Facebook", href: shop.facebookUrl },
+  ].filter(
+    (item): item is { label: string; href: string } => item.href !== null,
+  );
+
+  return (
+    <>
+      <section className="border-b border-line bg-beige py-20 md:py-28">
+        <div className="container-page">
+          <SectionLabel>Visit</SectionLabel>
+          <h1 className="display-lg mt-6 max-w-3xl">Come say hello.</h1>
+          <p className="mt-6 max-w-xl text-muted">
+            Walk in, call ahead or book a chair online. We will have the seat
+            on.
+          </p>
+          {status ? (
+            <p
+              role="status"
+              className="label-mono mt-8 inline-flex items-center gap-3 border border-burgundy px-4 py-3 text-burgundy"
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "size-2 rotate-45",
+                  status.open ? "bg-burgundy" : "border border-burgundy",
+                )}
+              />
+              {status.label}
+            </p>
+          ) : null}
+        </div>
+      </section>
+
+      <section
+        aria-label="Contact and opening hours"
+        className="py-16 md:py-24"
+      >
+        <div className="container-page grid gap-14 lg:grid-cols-2 lg:gap-24">
+          <div className="space-y-10">
+            <div>
+              <h2 className="label-mono flex items-center gap-3 text-burgundy">
+                <MapPin aria-hidden="true" className="size-4" />
+                Find us
+              </h2>
+              {address.length ? (
+                <address className="mt-4 text-xl leading-relaxed not-italic">
+                  {address.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </address>
+              ) : (
+                <p className="mt-4 text-muted">
+                  Our address will be listed here soon.
+                </p>
+              )}
+              {/* {mapsUrl ? (
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="label-mono mt-4 inline-block border-b border-burgundy py-1 text-burgundy hover:text-espresso"
+                >
+                  Open in Maps
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ) : null} */}
+              <div className="overflow-hidden mt-6 border rounded-2xl border-line bg-beige">
+                <iframe
+                  title={`Location of ${shop.name}`}
+                  src={mapsEmbedUrl}
+                  width="100%"
+                  height="320"
+                  style={{ border: 0 }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="block w-full"
+                />
+              </div>
+            </div>
+
+            {shop.phone || shop.email ? (
+              <div>
+                <h2 className="label-mono text-burgundy">Get in touch</h2>
+                <ul className="mt-4 space-y-3 text-xl">
+                  {shop.phone ? (
+                    <li className="flex items-center gap-3">
+                      <Phone aria-hidden="true" className="size-5 text-muted" />
+                      <a
+                        href={`tel:${telHref(shop.phone)}`}
+                        className="hover:text-burgundy"
+                      >
+                        {shop.phone}
+                      </a>
+                    </li>
+                  ) : null}
+                  {shop.email ? (
+                    <li className="flex items-center gap-3">
+                      <Mail aria-hidden="true" className="size-5 text-muted" />
+                      <a
+                        href={`mailto:${shop.email}`}
+                        className="break-all hover:text-burgundy"
+                      >
+                        {shop.email}
+                      </a>
+                    </li>
+                  ) : null}
+                </ul>
+              </div>
+            ) : null}
+
+            {social.length ? (
+              <div>
+                <h2 className="label-mono text-burgundy">Follow along</h2>
+                <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
+                  {social.map((item) => (
+                    <li key={item.label}>
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="border-b border-burgundy py-1 text-burgundy hover:text-espresso"
+                      >
+                        {item.label}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+
+          <div>
+            <h2 className="label-mono flex items-center gap-3 text-burgundy">
+              <Clock aria-hidden="true" className="size-4" />
+              Opening hours
+            </h2>
+            {hours.isPending ? <LoadingRows rows={2} /> : null}
+            {hours.isError ? (
+              <ErrorNotice
+                what="opening hours"
+                onRetry={() => void hours.refetch()}
+              />
+            ) : null}
+            {hours.data ? (
+              <dl className="mt-4 border-t border-line">
+                {groupBusinessHours(hours.data).map((line) => (
+                  <div
+                    key={line.days}
+                    className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-b border-line py-4"
+                  >
+                    <dt className="font-display text-xl tracking-wide uppercase">
+                      {line.days}
+                    </dt>
+                    <dd className={cn(line.hours === "Closed" && "text-muted")}>
+                      {line.hours}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+            <p className="mt-4 text-sm text-muted">
+              Times are local to the shop ({zoneLabel(shop.timezone)}).
+            </p>
+            <ButtonLink to="/book" className="mt-10">
+              Book a chair
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+    </>
+  );
 };
-
-export default VisitPage;

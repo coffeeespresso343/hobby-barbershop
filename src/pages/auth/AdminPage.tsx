@@ -1,3 +1,4 @@
+import { LoadingRows } from "@/components/ui/AsyncState";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import AdminNav from "@/features/admin/AdminNav";
 import AdminAppointments from "@/features/admin/appointments/AdminAppointments";
@@ -7,7 +8,16 @@ import AdminGallery from "@/features/admin/gallery/AdminGallery";
 import AdminHours from "@/features/admin/hours/AdminHours";
 import { parseSection } from "@/features/admin/libs";
 import AdminSettings from "@/features/admin/settings/AdminSettings";
+import AdminDaysOff from "@/features/closures/AdminDaysOff";
+import { lazy, Suspense } from "react";
 import { useSearchParams } from "react-router-dom";
+
+// Rechart is the heaviest dependency, so the analytics screen loads on demand
+const AdminAnalytics = lazy(() =>
+  import("@/features/admin/analytics/AdminAnalytics").then((m) => ({
+    default: m.AdminAnalytics,
+  })),
+);
 
 export const AdminPage = () => {
   const [params] = useSearchParams();
@@ -24,9 +34,15 @@ export const AdminPage = () => {
 
       <div className="mt-10">
         {section === "appointments" ? <AdminAppointments /> : null}
+        {section === "analytics" ? (
+          <Suspense fallback={<LoadingRows rows={4} />}>
+            <AdminAnalytics />
+          </Suspense>
+        ) : null}
         {section === "services" ? <AdminServices /> : null}
         {section === "barbers" ? <AdminBarbers /> : null}
         {section === "hours" ? <AdminHours /> : null}
+        {section === "days-off" ? <AdminDaysOff /> : null}
         {section === "gallery" ? <AdminGallery /> : null}
         {section === "settings" ? <AdminSettings /> : null}
       </div>

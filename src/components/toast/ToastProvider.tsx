@@ -74,7 +74,7 @@ function ToastCard({
   }, [start]);
 
   return (
-    <li
+    <div
       onMouseEnter={pause}
       onMouseLeave={start}
       onFocus={pause}
@@ -114,7 +114,7 @@ function ToastCard({
       >
         <X className="size-4" />
       </button>
-    </li>
+    </div>
   );
 }
 
@@ -162,7 +162,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastContext.Provider value={api}>
       {children}
 
-      <ol
+      <div
+        role="region"
+        aria-label="Notifications"
         className={cn(
           "pointer-events-none fixed inset-x-0 top-0 z-[70] flex flex-col items-stretch gap-3",
           "px-4 pb-[max(1rem,env(safe-area-inset-bottom))]",
@@ -172,7 +174,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toasts.map((toast) => (
           <ToastCard key={toast.id} toast={toast} onDismiss={dismiss} />
         ))}
-      </ol>
+      </div>
     </ToastContext.Provider>
   );
 }

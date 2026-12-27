@@ -1,8 +1,10 @@
 export const ADMIN_SECTIONS = [
   { id: "appointments", label: "Appointments" },
+  { id: "analytics", label: "Analytics" },
   { id: "services", label: "Services" },
   { id: "barbers", label: "Barbers" },
   { id: "hours", label: "Hours" },
+  { id: "days-off", label: "Days off" },
   { id: "gallery", label: "Gallery" },
   { id: "settings", label: "Settings" },
 ] as const;

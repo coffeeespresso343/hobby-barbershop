@@ -1,7 +1,7 @@
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import BookingFlow from "@/features/booking/BookingFlow";
 
-const BookingPage = () => {
+export const BookingPage = () => {
   return (
     <>
       <section className="border-b border-line bg-beige py-16 md:py-24">
@@ -19,5 +19,3 @@ const BookingPage = () => {
     </>
   );
 };
-
-export default BookingPage;

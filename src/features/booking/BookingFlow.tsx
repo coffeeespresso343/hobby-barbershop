@@ -202,7 +202,12 @@ const BookingFlow = () => {
                 }}
                 className="p-5 pr-10"
               >
-                <BarberCard name={b.name} isOwner={i === 0} bio={b.bio} />
+                <BarberCard
+                  name={b.name}
+                  photoUrl={b.photoUrl}
+                  isOwner={i === 0}
+                  bio={b.bio}
+                />
               </RadioCard>
             ))}
           </div>

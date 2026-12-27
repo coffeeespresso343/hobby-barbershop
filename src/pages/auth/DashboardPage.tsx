@@ -4,7 +4,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import AppointmentsPanel from "@/features/appointment/AppointmentsPanel";
 import { useAuth } from "@/features/auth/authContext";
 
-const DashboardPage = () => {
+export const DashboardPage = () => {
   const { user, profile } = useAuth();
   const firstName = profile?.fullName.trim().split(/\s+/)[0];
 
@@ -40,5 +40,3 @@ const DashboardPage = () => {
     </section>
   );
 };
-
-export default DashboardPage;

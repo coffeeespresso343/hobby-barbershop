@@ -10,7 +10,7 @@ import AccountLinks from "./AccountLinks";
 
 const DESKTOP_BREAKPOINT = 1024;
 
-const Navbar = () => {
+export const Navbar = () => {
   const scrolled = useScroll();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
@@ -45,7 +45,7 @@ const Navbar = () => {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b bg-cream transition-[,border-color] duration-400 ease-soft",
+        "sticky top-0 z-50 border-b bg-cream transition-[padding,border-color] duration-400 ease-soft",
         scrolled || open ? "border-line py-3" : "border-transparent py-5",
       )}
     >
@@ -128,5 +128,3 @@ const Navbar = () => {
     </header>
   );
 };
-
-export default Navbar;

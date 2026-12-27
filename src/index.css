@@ -16,7 +16,12 @@
   --color-espresso: #24201d;
   --color-gold: #ddaf7a;
   --color-muted: #756b60;
+  --color-muted-strong: #665d53;
   --color-line: #d7ccba;
+
+  /* Chart colors*/
+  --color-gold-deep: #a8763a;
+  --color-chart-other: #9a8f80;
 
   --font-display: 'Oswald Variable', 'Bebas Neue', Impact, sans-serif;
   --font-editorial: 'Playfair Display Variable', Georgia, serif;
@@ -88,6 +93,11 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+  }
+
+  .bg-beige .text-muted,
+  .bg-beige.text-muted {
+    color: var(--color-muted-strong)
   }
 }
 

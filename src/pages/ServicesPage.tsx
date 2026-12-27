@@ -2,7 +2,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import ServiceList from "@/features/services/ServiceList";
 
-const ServicesPage = () => {
+export const ServicesPage = () => {
   return (
     <>
       <section className="border-b border-line bg-beige py-20 md:py-28">
@@ -26,5 +26,3 @@ const ServicesPage = () => {
     </>
   );
 };
-
-export default ServicesPage;

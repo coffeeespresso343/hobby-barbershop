@@ -2,7 +2,7 @@ import AuthShell from "@/features/auth/AuthShell";
 import LoginFrom from "@/features/auth/LoginFrom";
 import { Link } from "react-router-dom";
 
-const LoginPage = () => {
+export const LoginPage = () => {
   return (
     <AuthShell
       eyebrow="Welcome back"
@@ -25,5 +25,3 @@ const LoginPage = () => {
     </AuthShell>
   );
 };
-
-export default LoginPage;

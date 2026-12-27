@@ -1,3 +1,4 @@
+import { getMediaUrl } from "@/lib/media";
 import { supabase } from "@/lib/supabase";
 import type { Barber } from "@/types/content";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -16,13 +17,18 @@ export const bookingKeys = {
 async function fetchBarbers(): Promise<Barber[]> {
   const { data, error } = await supabase
     .from("barbers")
-    .select("id, name, bio")
+    .select("id, name, bio, photo_path")
     .eq("is_active", true)
     .order("sort_order")
     .order("name");
 
   if (error) throw error;
-  return data;
+  return data.map((row) => ({
+    id: row.id,
+    name: row.name,
+    bio: row.bio,
+    photoUrl: getMediaUrl(row.photo_path),
+  }));
 }
 
 export function useBarbers() {

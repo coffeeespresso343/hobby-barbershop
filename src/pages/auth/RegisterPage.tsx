@@ -1,8 +1,7 @@
 import AuthShell from "@/features/auth/AuthShell";
 import RegisterFrom from "@/features/auth/RegisterFrom";
 import { Link } from "react-router-dom";
-
-const RegisterPage = () => {
+export const RegisterPage = () => {
   return (
     <AuthShell
       eyebrow="New customer"
@@ -25,5 +24,3 @@ const RegisterPage = () => {
     </AuthShell>
   );
 };
-
-export default RegisterPage;

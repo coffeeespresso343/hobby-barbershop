@@ -44,4 +44,5 @@ export interface Barber {
   id: string;
   name: string;
   bio: string;
+  photoUrl: string | null;
 }
