@@ -27,7 +27,7 @@ export function VisitPage() {
   //   : null;
 
   const mapsEmbedUrl =
-    "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d238.65685884103837!2d96.22820921076124!3d16.850660416428916!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2smm!4v1798179908826!5m2!1sen!2smm";
+    "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d896.3129972236394!2d96.22842206898422!3d16.850794781035564!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2smm!4v1798550135976!5m2!1sen!2smm";
   const status = hours.data ? openStatus(hours.data, shop.timezone) : null;
 
   const social = [

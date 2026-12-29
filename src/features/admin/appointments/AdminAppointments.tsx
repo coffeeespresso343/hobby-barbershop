@@ -80,7 +80,7 @@ const AdminAppointments = () => {
             >
               <ChevronLeft size={20} />
             </Button>
-            <div className="min-w-0 flex-1 sm:w-44 sm:flex-none">
+            <div className="w-44 sm:w-44 sm:flex-none">
               <TextField
                 label="Date"
                 type="date"
