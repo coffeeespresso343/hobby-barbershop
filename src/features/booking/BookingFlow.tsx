@@ -5,15 +5,13 @@ import { useBusinessHours, useService, useShopSettings } from "../shop/querys";
 import { formatCurrency } from "@/lib/format";
 import { useSearchParams } from "react-router-dom";
 import RadioCard from "@/features/booking/RadioCard";
-import DatePicker from "@/features/booking/DatePicker";
-import { useBarbers, useBookAppointment } from "./queries";
+import { useBarbers, useBookAppointment, useClosedDates } from "./queries";
 import {
   EmptyNotice,
   ErrorNotice,
   LoadingRows,
 } from "@/components/ui/AsyncState";
 import { ymdInZone, zoneLabel } from "./time";
-import TimePicker from "@/features/booking/TimePicker";
 import BookingSummary from "./BookingSummary";
 import type { ConfirmedBooking } from "./BookingConfirmed";
 import BookingConfirmed from "./BookingConfirmed";
@@ -21,6 +19,10 @@ import { bookingErrorCode, bookingErrorMessage } from "./errors";
 import Reveal from "@/components/ui/Reveal";
 import { useToast } from "@/components/toast/toastContext";
 import BarberCard from "./BarberCard";
+import { DatePicker } from "./DatePicker";
+import { TimePicker } from "./TimePicker";
+
+const NO_DATES: ReadonlySet<string> = new Set();
 
 interface StepProps {
   index: string;
@@ -63,9 +65,14 @@ const BookingFlow = () => {
   );
   const [slot, setSlot] = useState<string | null>(null);
   const [barberId, setBarberId] = useState<string | null>(null);
-  const [date, setDate] = useState<string | null>(null);
+
   const [notes, setNotes] = useState("");
+  const [pickedDate, setDate] = useState<string | null>(null);
   const [confirmed, setConfirmed] = useState<ConfirmedBooking | null>(null);
+  const barberForDays =
+    barberId ??
+    (barbers.data?.length === 1 ? (barbers.data[0]?.id ?? null) : null);
+  const closed = useClosedDates(barberForDays);
 
   const queries = [settings, hours, services, barbers];
   if (queries.some((q) => q.isPending)) return <LoadingRows rows={4} />;
@@ -81,6 +88,7 @@ const BookingFlow = () => {
   const shop = settings.data;
   const serviceList = services.data ?? [];
   const barberList = barbers.data ?? [];
+
   if (
     !shop ||
     !hours.data ||
@@ -99,6 +107,9 @@ const BookingFlow = () => {
   const barber =
     barberList.find((b) => b.id === barberId) ??
     (barberList.length === 1 ? (barberList[0] ?? null) : null);
+
+  const closedDates = closed.data ?? NO_DATES;
+  const date = pickedDate && !closedDates.has(pickedDate) ? pickedDate : null;
 
   const openWeekdays = new Set(
     hours.data?.filter((h) => !h.isClosed).map((h) => h.weekday),
@@ -140,15 +151,13 @@ const BookingFlow = () => {
       {
         onSuccess: () => {
           setConfirmed({ service, barber, date, slot });
-          // toast later 'Your booking is comfirmed.
           toast.success("Your booking is confirmed.");
+          window.scrollTo({ top: 24 });
         },
         onError: (error) => {
           const code = bookingErrorCode(error);
-          // toste later (bookingErrorMessage(code))
           toast.error(bookingErrorMessage(code));
 
-          // The chosen time is gone, so make the customer pick again.
           if (code === "slot_unavailable" || code === "customer_overlap")
             setSlot(null);
         },
@@ -190,7 +199,7 @@ const BookingFlow = () => {
 
         <Step index="02" title="Choose your barber" disabled={!service}>
           <div className="grid gap-3 sm:grid-cols-2">
-            {barberList.map((b, i) => (
+            {barberList.map((b) => (
               <RadioCard
                 key={b.id}
                 name="booking-barber"
@@ -202,12 +211,7 @@ const BookingFlow = () => {
                 }}
                 className="p-5 pr-10"
               >
-                <BarberCard
-                  name={b.name}
-                  photoUrl={b.photoUrl}
-                  isOwner={i === 0}
-                  bio={b.bio}
-                />
+                <BarberCard barber={b} />
               </RadioCard>
             ))}
           </div>
@@ -216,7 +220,7 @@ const BookingFlow = () => {
           index="03"
           title="Pick a day"
           disabled={!service || !barber}
-          hint="Days the shop is closed cannot be chosen."
+          hint="Days the shop is closed, or your barber is off, cannot be chosen."
         >
           <DatePicker
             today={today}
@@ -227,6 +231,7 @@ const BookingFlow = () => {
               setDate(d);
               setSlot(null);
             }}
+            closedDates={closedDates}
           />
         </Step>
         <Step

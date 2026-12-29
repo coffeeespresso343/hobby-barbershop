@@ -63,14 +63,28 @@ const HourEditor = ({ initial }: { initial: HoursRow[] }) => {
               <label className="flex min-h-12 items-center gap-2">
                 <input
                   type="checkbox"
-                  checked={row.isClosed}
+                  checked={!row.isClosed}
                   onChange={(e) =>
-                    change(row.weekday, { isClosed: e.target.checked })
+                    change(row.weekday, { isClosed: !e.target.checked })
                   }
-                  className="size-5 accent-burgundy"
+                  className="peer sr-only"
                 />
-                <span>Closed</span>
+                <span
+                  className={cn(
+                    "relative h-6 w-11 rounded-full transition-colors duration-300",
+                    "after:absolute after:left-1 after:top-1 after:size-4",
+                    "after:rounded-full after:bg-cream after:transition-transform after:duration-300",
+                    !row.isClosed
+                      ? "bg-burgundy after:translate-x-5"
+                      : "bg-beige",
+                    "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-burgundy",
+                  )}
+                />
+                <span className="text-sm font-medium text-muted">
+                  {row.isClosed ? "Closed" : "Opened"}
+                </span>
               </label>
+
               <div className={cn("flex flex-wrap items-center gap-3")}>
                 {/* <label htmlFor={``}>{name} opens</label> */}
                 <input
@@ -96,7 +110,7 @@ const HourEditor = ({ initial }: { initial: HoursRow[] }) => {
                   }
                   disabled={row.isClosed}
                   className={cn(
-                    "min-h-12 rounded-xl border bg-cream px-3",
+                    "min-h-12 rounded-xl border bg-cream px-3 disabled:opacity-40",
                     error ? "border-burgundy" : "border-line",
                   )}
                 />

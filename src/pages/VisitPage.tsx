@@ -5,30 +5,41 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { zoneLabel } from "@/features/booking/time";
 import { groupBusinessHours, openStatus } from "@/features/shop/hours";
 import { cn } from "@/lib/cn";
-import { useBusinessHours, useShopInfo } from "@/features/shop/querys";
+import {
+  useBusinessHours,
+  useShopInfo,
+  useUpcomingClosures,
+} from "@/features/shop/querys";
+import { formatClosureRange } from "@/features/shop/closures";
+import { siFacebook, siTelegram, siTiktok } from "simple-icons";
 
 function telHref(phone: string): string {
   return phone.replace(/[^\d+]/g, "");
 }
 
-export const VisitPage = () => {
+export function VisitPage() {
   const shop = useShopInfo();
   const hours = useBusinessHours();
 
   const address = [...shop.addressLines, shop.city].filter(Boolean);
-  const mapsUrl = address.length
-    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name}, ${address.join(", ")}`)}`
-    : null;
+  // const mapsUrl = address.length
+  //   ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name}, ${address.join(", ")}`)}`
+  //   : null;
 
   const mapsEmbedUrl =
     "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d238.65685884103837!2d96.22820921076124!3d16.850660416428916!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2smm!4v1798179908826!5m2!1sen!2smm";
   const status = hours.data ? openStatus(hours.data, shop.timezone) : null;
+
   const social = [
-    { label: "TikTok", href: shop.tiktokUrl },
-    { label: "Facebook", href: shop.facebookUrl },
+    { label: "TikTok", icon: siTiktok, href: shop.tiktokUrl },
+    { label: "Facebook", icon: siFacebook, href: shop.facebookUrl },
+    { label: "Telegram", icon: siTelegram, href: shop.telegramUrl },
   ].filter(
-    (item): item is { label: string; href: string } => item.href !== null,
+    (item): item is { label: string; icon: typeof siTiktok; href: string } =>
+      item.href !== null,
   );
+
+  const closures = useUpcomingClosures();
 
   return (
     <>
@@ -43,13 +54,15 @@ export const VisitPage = () => {
           {status ? (
             <p
               role="status"
-              className="label-mono mt-8 inline-flex items-center gap-3 border border-burgundy px-4 py-3 text-burgundy"
+              className="label-mono mt-8 inline-flex items-center gap-3  px-1 py-3 text-burgundy"
             >
               <span
                 aria-hidden="true"
                 className={cn(
                   "size-2 rotate-45",
-                  status.open ? "bg-burgundy" : "border border-burgundy",
+                  status.open
+                    ? "bg-burgundy animate-ping"
+                    : "border border-burgundy",
                 )}
               />
               {status.label}
@@ -141,17 +154,24 @@ export const VisitPage = () => {
             {social.length ? (
               <div>
                 <h2 className="label-mono text-burgundy">Follow along</h2>
-                <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
+                <ul className="mt-4 flex flex-wrap gap-4">
                   {social.map((item) => (
                     <li key={item.label}>
                       <a
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="border-b border-burgundy py-1 text-burgundy hover:text-espresso"
+                        className="bg-beige p-2 rounded-xl flex items-center justify-center"
                       >
-                        {item.label}
-                        <span className="sr-only"> (opens in a new tab)</span>
+                        <span className="inline-flex items-center gap-1 transition-colors duration-300 hover:text-cream">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            className="h-4 w-4"
+                          >
+                            <path d={item.icon.path} />
+                          </svg>
+                        </span>
                       </a>
                     </li>
                   ))}
@@ -189,6 +209,26 @@ export const VisitPage = () => {
                 ))}
               </dl>
             ) : null}
+            {closures.data && closures.data.length > 0 ? (
+              <div className="mt-10">
+                <h2 className="label-mono text-burgundy">Closed on</h2>
+                <ul className="mt-4 border-t border-line">
+                  {closures.data.map((item) => (
+                    <li
+                      key={`${item.startsOn}-${item.endsOn}-${item.reason}`}
+                      className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-b border-line py-4"
+                    >
+                      <span>
+                        {formatClosureRange(item.startsOn, item.endsOn)}
+                      </span>
+                      {item.reason ? (
+                        <span className="text-muted">{item.reason}</span>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
             <p className="mt-4 text-sm text-muted">
               Times are local to the shop ({zoneLabel(shop.timezone)}).
             </p>
@@ -200,4 +240,4 @@ export const VisitPage = () => {
       </section>
     </>
   );
-};
+}

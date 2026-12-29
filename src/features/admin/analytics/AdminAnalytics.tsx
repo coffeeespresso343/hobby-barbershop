@@ -15,9 +15,14 @@ import {
 import { useShopInfo } from "@/features/shop/querys";
 import { useAdminAnalytics } from "./queries";
 import { formatCurrency } from "@/lib/format";
-import { EmptyNotice } from "@/components/ui/AsyncState";
+import {
+  EmptyNotice,
+  ErrorNotice,
+  LoadingRows,
+} from "@/components/ui/AsyncState";
 import { ServiceDonut, WeekdayBars } from "./charts";
 import { cn } from "@/lib/cn";
+import WalkInIncome from "./WalkInIncome";
 
 function ChartCard({
   title,
@@ -91,7 +96,7 @@ export function AdminAnalytics() {
     () => rangeForPreset(days, shop.timezone),
     [days, shop.timezone],
   );
-  const { data } = useAdminAnalytics(from, to);
+  const { data, isPending, isError, refetch } = useAdminAnalytics(from, to);
 
   const slices = useMemo(() => groupServices(data?.byService ?? []), [data]);
   const bars = useMemo(() => weekdayBars(data?.byWeekday ?? []), [data]);
@@ -125,6 +130,11 @@ export function AdminAnalytics() {
         }
       />
 
+      {isPending ? <LoadingRows rows={3} /> : null}
+      {isError ? (
+        <ErrorNotice what="analytics" onRetry={() => void refetch()} />
+      ) : null}
+
       {data ? (
         <>
           <dl className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
@@ -133,7 +143,12 @@ export function AdminAnalytics() {
               value={formatCurrency(data.current.revenue, {
                 currency: shop.currency,
               })}
-              detail={`${data.current.completed} completed ${data.current.completed === 1 ? "vist" : "visits"}`}
+              detail={
+                `${data.current.completed} completed ${data.current.completed === 1 ? "vist" : "visits"}` +
+                (data.current.walkInRevenue > 0
+                  ? `, ${formatCurrency(data.current.walkInRevenue, { currency: shop.currency })} walk-in`
+                  : "")
+              }
               change={describeChange(
                 data.current.revenue,
                 data.previous.revenue,
@@ -167,6 +182,7 @@ export function AdminAnalytics() {
               change={describeRateChange(data.current, data.previous)}
               goodDirection="down"
               comparedWith={comparedWith}
+              badIsGood
             />
           </dl>
 
@@ -212,10 +228,12 @@ export function AdminAnalytics() {
             </ChartCard>
           </div>
 
+          <WalkInIncome from={from} to={to} />
+
           <p className="max-w-3xl text-sm text-muted">
             Revenue counts bookings marked Completed under Appointments, at the
-            price when they were booked. Mark visits as completed there to keep
-            it accurate. Days run from midnight to midnight in shop time.
+            price when they were booked, plus walk-in income you added above.
+            Mark visits as completed there to keep it accurate.
           </p>
         </>
       ) : null}

@@ -24,6 +24,7 @@ export interface AdminBarber {
   bio: string;
   isActive: boolean;
   sortOrder: number;
+  isOwner: boolean;
 }
 
 export function useAdminServices() {
@@ -58,7 +59,7 @@ export function useAdminBarbers() {
     queryFn: async (): Promise<AdminBarber[]> => {
       const { data, error } = await supabase
         .from("barbers")
-        .select("id, name, photo_path, bio, is_active, sort_order")
+        .select("id, name, photo_path, bio, is_active, sort_order, is_owner")
         .order("sort_order")
         .order("name");
 
@@ -71,6 +72,7 @@ export function useAdminBarbers() {
         bio: r.bio,
         isActive: r.is_active,
         sortOrder: r.sort_order,
+        isOwner: r.is_owner,
       }));
     },
   });

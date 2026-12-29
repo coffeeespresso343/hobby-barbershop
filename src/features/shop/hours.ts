@@ -143,7 +143,7 @@ export function openStatus(
   const minutes = minutesInZone(timeZone, now);
   const todays = byDay.get(today);
 
-  if (todays && !todays.closesAt) {
+  if (todays && !todays.isClosed && todays.opensAt && todays.closesAt) {
     const opens = toMinutes(todays.opensAt);
     const closes = toMinutes(todays.closesAt);
     if (minutes >= opens && minutes < closes) {

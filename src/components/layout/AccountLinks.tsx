@@ -53,9 +53,12 @@ const AccountLinks = ({ layout }: { layout: "desktop" | "mobile" }) => {
             type="button"
             onClick={onSignOut}
             variant="outlineLight"
-            className="w-fit text-red-600 border-red-400/20"
+            className={cn(
+              "w-fit text-red-800 border-red-800/20",
+              layout === "desktop" ? "border-none" : "",
+            )}
           >
-            <LogOut size={18} />
+            {layout === "mobile" && <LogOut size={16} strokeWidth={2} />}
             Log out
           </Button>
         </div>

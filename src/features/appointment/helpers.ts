@@ -118,3 +118,26 @@ export function cancelErrorMessage(error: unknown): string {
     return "Please log in again to cancel.";
   return "We could not cancel your booking. Please try again.";
 }
+
+function messageOf(error: unknown): string {
+  if (error instanceof Error) return error.message;
+  return typeof error === "object" && error !== null && "message" in error
+    ? String((error as { message: unknown }).message)
+    : "";
+}
+
+export function rescheduleErrorMessage(error: unknown): string {
+  const message = messageOf(error);
+  if (message.includes("slot_unavailable"))
+    return "That time was just taken. Please choose another.";
+  if (message.includes("customer_overlap"))
+    return "You already have a booking at that time.";
+  if (message.includes("same_time"))
+    return "Choose a different time from the one you already have.";
+  if (message.includes("cannot_reschedule")) {
+    return "This booking can no longer be changed online. Please call the shop.";
+  }
+  if (message.includes("not_authenticated"))
+    return "Please log in again to change your booking.";
+  return "We could not change your booking. Please try again.";
+}

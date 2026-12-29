@@ -30,9 +30,16 @@ const BarberRow = ({ barber, onEdit }: Props) => {
       />
 
       <div className="min-w-0 flex-1">
-        <h3 className={cn("display-md", !barber.isActive && "text-muted")}>
-          {barber.name}
-        </h3>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="display-md min-w-0 break-words">{barber.name}</span>
+
+          {barber.isOwner && (
+            <span className="inline-flex shrink-0 items-center rounded-full bg-burgundy/50 px-2.5 py-0.5 text-xs font-semibold tracking-wide text-espresso">
+              Owner
+            </span>
+          )}
+        </div>
+
         <p className="label-mono mt-1 text-muted">order {barber.sortOrder}</p>
         {barber.bio && <p className="mt-2 text-muted">{barber.bio}</p>}
 

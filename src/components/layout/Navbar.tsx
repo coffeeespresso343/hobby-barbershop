@@ -45,8 +45,8 @@ export const Navbar = () => {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b bg-cream transition-[padding,border-color] duration-400 ease-soft",
-        scrolled || open ? "border-line py-3" : "border-transparent py-5",
+        "sticky top-0 z-50 border-b bg-cream transition-all duration-300 ease-soft",
+        scrolled || open ? "border-line py-4" : "border-transparent py-5",
       )}
     >
       <div className="container-page flex items-center justify-between gap-6">

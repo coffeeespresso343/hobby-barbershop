@@ -17,4 +17,6 @@ export interface Appointment {
    * Decided by the database clock and the shop's cancellation cutoff.
    */
   canCancel: boolean;
+  barberId: string;
+  canReschedule: boolean;
 }

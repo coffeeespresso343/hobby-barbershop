@@ -22,9 +22,9 @@ const Hero = ({ imageUrl }: HeroProps) => {
 
           <Reveal delay={100}>
             <h1 className="mt-6 font-display text-[clamp(3.25rem,6.5vw,6.25rem)] leading-[0.92] font-semibold tracking-[-0.01em] text-cream uppercase">
-              Good hair
+              Sharp Look
               <br />
-              <span className="text-beige">No fuss.</span>
+              <span className="text-beige">Sharp Cut.</span>
             </h1>
           </Reveal>
 

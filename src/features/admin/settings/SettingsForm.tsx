@@ -34,6 +34,7 @@ export function SettingsForm({ row }: { row: SettingsRow }) {
       email: row.email,
       tiktokUrl: row.tiktok_url,
       facebookUrl: row.facebook_url,
+      telegramUrl: row.telegram_url,
       timezone: row.timezone,
       currency: row.currency ?? DEFAULT_CURRENCY,
       slotInterval: String(row.slot_interval_minutes),
@@ -99,7 +100,7 @@ export function SettingsForm({ row }: { row: SettingsRow }) {
           {...register("email")}
         />
         <TextField
-          label="Instagram link"
+          label="Tiktok link"
           inputMode="url"
           placeholder="https://tiktok.com/…"
           error={errors.tiktokUrl?.message}
@@ -112,9 +113,16 @@ export function SettingsForm({ row }: { row: SettingsRow }) {
           error={errors.facebookUrl?.message}
           {...register("facebookUrl")}
         />
+        <TextField
+          label="Telegram link"
+          inputMode="url"
+          placeholder="https://t.me/…"
+          error={errors.telegramUrl?.message}
+          {...register("telegramUrl")}
+        />
       </div>
 
-      <fieldset className="space-y-5 border border-line p-5">
+      <fieldset className="space-y-5 rounded-2xl border border-line p-5">
         <legend className="label-mono px-2 text-burgundy">Region</legend>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
@@ -143,7 +151,7 @@ export function SettingsForm({ row }: { row: SettingsRow }) {
         </div>
       </fieldset>
 
-      <fieldset className="space-y-5 border border-line p-5">
+      <fieldset className="space-y-5 rounded-2xl border border-line p-5">
         <legend className="label-mono px-2 text-burgundy">Booking rules</legend>
         <div className="grid gap-5 sm:grid-cols-2">
           <SelectField
@@ -181,7 +189,11 @@ export function SettingsForm({ row }: { row: SettingsRow }) {
         </div>
       </fieldset>
 
-      <Button type="submit" disabled={!isDirty || save.isPending}>
+      <Button
+        type="submit"
+        disabled={!isDirty || save.isPending}
+        className="w-full"
+      >
         {save.isPending ? "Saving…" : "Save settings"}
       </Button>
     </form>

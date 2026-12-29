@@ -1,8 +1,9 @@
 import { addDays, ymdInZone } from "@/features/booking/time";
-import { be } from "zod/v4/locales";
 
 export interface PeriodStats {
   revenue: number;
+  walkInRevenue: number;
+  walksIns: number;
   bookings: number;
   completed: number;
   lost: number;
@@ -39,6 +40,8 @@ function parsePeriod(value: unknown): PeriodStats {
     lost: num(r.lost),
     total: num(r.total),
     newCustomers: num(r.new_customers),
+    walkInRevenue: num(r.walk_in_revenue),
+    walksIns: num(r.walks_ins),
   };
 }
 
@@ -121,7 +124,7 @@ export function describeChange(current: number, previous: number): Change {
   if (rounded === 0) return { direction: "flat", text: "No change" };
 
   return rounded > 0
-    ? { direction: "up", text: `+${rounded}` }
+    ? { direction: "up", text: `+${rounded}%` }
     : { direction: "down", text: `-${Math.abs(rounded)}%` };
 }
 

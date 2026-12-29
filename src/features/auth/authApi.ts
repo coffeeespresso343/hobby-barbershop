@@ -14,6 +14,11 @@ const MESSAGES: Record<string, string> = {
   over_email_send_rate_limit:
     "Too many emails were sent. Wait a few minutes and try again.",
   signup_disabled: "New sign-ups are turned off right now.",
+  same_password: "Choose a password you have not used before.",
+  session_not_found: "This reset link has expired. Request a new one.",
+  not_authenticated: "This reset link has expired. Request a new one.",
+  reauthentication_needed:
+    "For safety, request a new reset link and try again.",
 };
 
 export function friendlyAuthError(error: unknown): string {
@@ -59,4 +64,24 @@ export async function signUp(values: RegisterValues): Promise<boolean> {
 export async function signOut(): Promise<void> {
   const { error } = await supabase.auth.signOut();
   if (error) throw error;
+}
+
+/**
+ * Sends the reset email. The email contains a link back to /reset-password.
+ * Supabase answers the same way whether or not the address has an account, so
+ * the screen must not reveal which addresses exist.
+ */
+export async function requestPasswordReset(email: string): Promise<void> {
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}/reset-password`,
+  });
+  if (error) throw error;
+}
+
+/** Sets a new password for the signed-in (recovery) session, then ends other sessions. */
+export async function updatePassword(password: string): Promise<void> {
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) throw error;
+  // Anyone who had the old password on another device is logged out. Best effort.
+  await supabase.auth.signOut({ scope: "others" }).catch(() => undefined);
 }

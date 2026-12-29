@@ -130,7 +130,18 @@ export const AboutPage = () => {
                     className="aspect-[4/5] w-full"
                   />
                   <div className="min-w-0">
-                    <h3 className="display-md">{barber.name}</h3>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="display-md min-w-0 break-words">
+                        {barber.name}
+                      </span>
+
+                      {barber.isOwner && (
+                        <span className="inline-flex shrink-0 items-center rounded-full bg-burgundy/50 px-2.5 py-0.5 text-xs font-semibold tracking-wide text-espresso">
+                          Owner
+                        </span>
+                      )}
+                    </div>
+
                     {barber.bio ? (
                       <p className="mt-3 max-w-md text-muted">{barber.bio}</p>
                     ) : null}

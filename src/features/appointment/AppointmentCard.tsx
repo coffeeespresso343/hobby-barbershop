@@ -13,7 +13,7 @@ import {
   formatLeadTime,
   relativeDayLabel,
 } from "./helpers";
-import { CalendarPlus, Loader } from "lucide-react";
+import { CalendarClock, CalendarPlus, Loader } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/toast/toastContext";
 import { useCancelAppointment } from "./queries";
@@ -21,6 +21,7 @@ import { useState } from "react";
 import Reveal from "@/components/ui/Reveal";
 import { buildIcs, downloadTextFile } from "./ics";
 import { AppointmentStatusBadge } from "@/components/ui/Badge";
+import { ReschedulePanel } from "./ReschedulePanel";
 
 interface Props {
   appointment: Appointment;
@@ -43,6 +44,8 @@ const AppointmentCard = ({
   const toast = useToast();
   const cancel = useCancelAppointment();
   const [confirming, setConfirming] = useState(false);
+  const [moving, setMoving] = useState(false);
+
   const {
     id,
     startsAt,
@@ -52,6 +55,7 @@ const AppointmentCard = ({
     price,
     notes,
     canCancel,
+    canReschedule,
   } = appointment;
   const date = ymdInZone(timeZone, new Date(startsAt));
   const when = `${formatSlotTime(startsAt, timeZone)} to ${formatSlotTime(endsAt, timeZone)}`;
@@ -129,7 +133,7 @@ const AppointmentCard = ({
           {soon ? <span className="label-mono text-muted">{soon}</span> : null}
         </div>
 
-        {upcoming && !confirming ? (
+        {upcoming && !confirming && !moving ? (
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
             <button
               type="button"
@@ -138,6 +142,16 @@ const AppointmentCard = ({
             >
               <CalendarPlus className="size-4" /> Add to calendar
             </button>
+            {canReschedule ? (
+              <button
+                type="button"
+                onClick={() => setMoving(true)}
+                className="label-mono inline-flex items-center gap-2 py-2 text-burgundy hover:text-espresso"
+              >
+                <CalendarClock aria-hidden="true" className="size-4" />
+                Change time
+              </button>
+            ) : null}
             {canCancel ? (
               <button
                 type="button"
@@ -151,11 +165,18 @@ const AppointmentCard = ({
           </div>
         ) : null}
 
-        {upcoming && !canCancel && !confirming ? (
+        {upcoming && !canCancel && !canReschedule && !confirming && !moving ? (
           <p className="mt-2 text-sm text-muted">
-            Online cancellation closes {formatLeadTime(cancelCutoffMinutes)}{" "}
-            before the start. To change this booking, please call the shop.
+            Online changes close {formatLeadTime(cancelCutoffMinutes)} before
+            the start. To change or cancel this booking, please call the shop.
           </p>
+        ) : null}
+
+        {upcoming && moving ? (
+          <ReschedulePanel
+            appointment={appointment}
+            onClose={() => setMoving(false)}
+          />
         ) : null}
 
         {upcoming && confirming ? (

@@ -7,6 +7,7 @@ import { loginSchema, type LoginValues } from "./schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { friendlyAuthError, signIn } from "./authApi";
 import { useToast } from "@/components/toast/toastContext";
+import { Link } from "react-router-dom";
 
 const LoginFrom = () => {
   const toast = useToast();
@@ -53,6 +54,14 @@ const LoginFrom = () => {
         {...register("password")}
         error={errors.password?.message}
       />
+      <p className="-mt-2 text-sm">
+        <Link
+          to="/forgot-password"
+          className="border-b border-burgundy text-burgundy hover:text-espresso"
+        >
+          Forgot your password?
+        </Link>
+      </p>
       <Button
         type="submit"
         size="lg"

@@ -10,7 +10,16 @@ interface StatCardProps {
   goodDirection?: "up" | "down";
   comparedWith?: string;
   detail?: string;
+  badIsGood?: boolean;
 }
+
+const getChangeColor = (direction: StatDirection, badIsGood?: boolean) => {
+  if (direction === "flat" || direction === "none") return "text-muted";
+
+  const isPositive = badIsGood ? direction === "down" : direction === "up";
+
+  return isPositive ? "text-emerald-800" : "text-red-800";
+};
 
 const StatCard = ({
   label,
@@ -19,6 +28,7 @@ const StatCard = ({
   goodDirection = "up",
   comparedWith,
   detail,
+  badIsGood,
 }: StatCardProps) => {
   const Icon =
     change?.direction === "up"
@@ -58,8 +68,22 @@ const StatCard = ({
                   : "text-muted",
             )}
           >
-            <Icon aria-hidden="true" className="size-4 shrink-0" />
-            <span className="tabular-nums">{change.text}</span>
+            <Icon
+              aria-hidden="true"
+              className={cn(
+                "size-4 shrink-0",
+
+                getChangeColor(change.direction, badIsGood),
+              )}
+            />
+            <span
+              className={cn(
+                "tabular-nums",
+                getChangeColor(change.direction, badIsGood),
+              )}
+            >
+              {change.text}
+            </span>
             {comparedWith && change.direction !== "none" ? (
               <span className="text-muted">vs {comparedWith}</span>
             ) : null}

@@ -1,7 +1,8 @@
 import ProfileForm from "@/features/auth/ProfileForm";
-import { Mail, Pencil, Phone, User } from "lucide-react";
+import { Mail, Pencil, Phone } from "lucide-react";
 import { useState } from "react";
 import Reveal from "./Reveal";
+import UserAvatar from "./UserAvatar";
 
 interface Props {
   fullName?: string;
@@ -18,14 +19,12 @@ const ProfileCard = ({ fullName, email, phone }: Props) => {
           <button
             type="button"
             onClick={() => setOpenEdit(true)}
-            className="absolute right-2 top-2 text-muted hover:text-espresso"
+            className="absolute right-2 top-2 text-muted/60 hover:text-espresso"
           >
             <Pencil className="size-4" />
           </button>
         ) : null}
-        <div className="inline-flex bg-beige p-2 rounded-full text-muted">
-          <User size={32} />
-        </div>
+        <UserAvatar name={fullName ?? "?"} />
 
         <div>
           <div className="display-md mb-3">{fullName ?? "Customer"}</div>

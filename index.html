@@ -10,6 +10,25 @@
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Hobby Barbershop</title>
+    <script>
+      // First visit of the session to the home page: paint burgundy straight away,
+      // so there is no cream flash before the splash screen. The app removes this
+      // as soon as it has drawn the splash. The timeout is a safety net.
+      (function () {
+        try {
+          var seen = window.sessionStorage.getItem("hobby-splash-seen") === "1";
+          var calm = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+          if (location.pathname === "/" && !seen && !calm) {
+            document.documentElement.setAttribute("data-splash", "");
+            setTimeout(function () {
+              document.documentElement.removeAttribute("data-splash");
+            }, 6000);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

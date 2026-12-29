@@ -12,12 +12,13 @@ export const bookingKeys = {
     serviceId,
     date,
   ],
+  closedDates: (barberId: string) => ["closures", "dates", barberId] as const,
 };
 
 async function fetchBarbers(): Promise<Barber[]> {
   const { data, error } = await supabase
     .from("barbers")
-    .select("id, name, bio, photo_path")
+    .select("id, name, bio, photo_path, is_owner")
     .eq("is_active", true)
     .order("sort_order")
     .order("name");
@@ -28,11 +29,34 @@ async function fetchBarbers(): Promise<Barber[]> {
     name: row.name,
     bio: row.bio,
     photoUrl: getMediaUrl(row.photo_path),
+    isOwner: row.is_owner,
   }));
 }
 
 export function useBarbers() {
   return useQuery({ queryKey: bookingKeys.barbers, queryFn: fetchBarbers });
+}
+
+const toSet = (dates: string[]): ReadonlySet<string> => new Set(dates);
+
+/**
+ * Days this barber cannot be booked (holidays for the whole shop plus the
+ * barber's own days off), as "YYYY-MM-DD" shop dates. The reason is never sent.
+ */
+export function useClosedDates(barberId: string | null) {
+  return useQuery({
+    queryKey: bookingKeys.closedDates(barberId ?? ""),
+    queryFn: async (): Promise<string[]> => {
+      const { data, error } = await supabase.rpc("get_closed_dates", {
+        p_barber_id: barberId ?? "",
+      });
+      if (error) throw error;
+      return data ?? [];
+    },
+    select: toSet,
+    enabled: barberId !== null,
+    staleTime: 60_000,
+  });
 }
 
 export function useAvailableSlots(

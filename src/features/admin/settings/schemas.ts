@@ -65,6 +65,7 @@ export const settingsSchema = z.object({
 
   tiktokUrl: optionalUrl,
   facebookUrl: optionalUrl,
+  telegramUrl: optionalUrl,
 
   timezone: z
     .string()
@@ -107,6 +108,7 @@ export function toSettingsPayload(v: SettingsValues) {
     email: v.email,
     tiktok_url: v.tiktokUrl,
     facebook_url: v.facebookUrl,
+    telegram_url: v.telegramUrl,
     timezone: v.timezone,
     currency: v.currency,
     slot_interval_minutes: Number(v.slotInterval),

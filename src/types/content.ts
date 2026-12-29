@@ -28,6 +28,7 @@ export interface ShopInfo {
   email: string;
   facebookUrl: string | null;
   tiktokUrl: string | null;
+  telegramUrl: string | null;
   heroImageUrl: string | null;
   aboutImageUrl: string | null;
   timezone: string;
@@ -45,4 +46,5 @@ export interface Barber {
   name: string;
   bio: string;
   photoUrl: string | null;
+  isOwner: boolean;
 }

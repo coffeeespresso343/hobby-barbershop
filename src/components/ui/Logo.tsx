@@ -1,45 +1,23 @@
 import { cn } from "@/lib/cn";
 import { Link } from "react-router-dom";
+import logo from "@/assets/brand/hobby-barber-shop-logo.svg";
 
 interface LogoProps {
-  tone?: "dark" | "light";
   className?: string;
 }
 
-const Logo = ({ tone = "dark", className }: LogoProps) => {
-  const onDark = tone === "light";
-
+const Logo = ({ className }: LogoProps) => {
   return (
-    <Link to="/" className={cn("inline-flex items-center gap-3", className)}>
-      {" "}
-      <span
-        className={cn(
-          "h-9 w-4 shrink-0 rounded-full border-2",
-          onDark ? "border-gold" : "border-burgundy",
-        )}
-        style={{
-          backgroundImage: `repeating-linear-gradient(-35deg, var(--color-burgundy) 0 5px,
-        var(--color-cream) 5px 10px)`,
-        }}
+    <Link to="/" className={cn("inline-flex shrink-0 items-center", className)}>
+      <img
+        src={logo}
+        alt=""
+        width={168}
+        height={168}
+        decoding="async"
+        className="size-12 rounded-full sm:size-14"
       />
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "font-display text-2xl font-semibold uppercase tracking-[0.04rem]",
-            onDark ? "text-cream" : "text-burgundy",
-          )}
-        >
-          Hobby
-        </span>
-        <span
-          className={cn(
-            "label-mono mt-1 text-[0.625rem]",
-            onDark ? "text-gold" : "text-espresso",
-          )}
-        >
-          Barbershop
-        </span>
-      </span>
+      <span className="sr-only">Hobby Barbershop, home</span>
     </Link>
   );
 };

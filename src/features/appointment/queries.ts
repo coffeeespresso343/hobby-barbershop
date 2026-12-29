@@ -22,6 +22,8 @@ async function fetchMyAppointments(): Promise<Appointment[]> {
     serviceName: row.service_name,
     barberName: row.barber_name,
     canCancel: row.can_cancel,
+    barberId: row.barber_id,
+    canReschedule: row.can_reschedule,
   }));
 }
 
@@ -49,6 +51,52 @@ export function useCancelAppointment() {
     onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: ["appointments"] });
       void queryClient.invalidateQueries({ queryKey: ["slots"] });
+    },
+  });
+}
+
+/**
+ * Free start times on a date for moving ONE booking: same barber, same length.
+ * The key starts with "slots" so every booking refreshes these too.
+ */
+export function useRescheduleSlots(appointmentId: string, date: string | null) {
+  return useQuery({
+    queryKey: ["slots", "reschedule", appointmentId, date ?? ""],
+    queryFn: async (): Promise<string[]> => {
+      const { data, error } = await supabase.rpc("get_reschedule_slots", {
+        p_appointment_id: appointmentId,
+        p_date: date ?? "",
+      });
+      if (error) throw error;
+      return data ?? [];
+    },
+    enabled: date !== null,
+    staleTime: 15_000,
+    refetchOnWindowFocus: true,
+  });
+}
+
+/** Moves a booking through reschedule_appointment(), which re-checks everything. */
+export function useRescheduleAppointment() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (vars: {
+      appointmentId: string;
+      startsAt: string;
+    }): Promise<void> => {
+      const { error } = await supabase.rpc("reschedule_appointment", {
+        p_appointment_id: vars.appointmentId,
+        p_new_starts_at: vars.startsAt,
+      });
+      if (error) throw error;
+    },
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: ["appointments"] });
+      void queryClient.invalidateQueries({ queryKey: ["slots"] });
+      void queryClient.invalidateQueries({
+        queryKey: ["admin", "appointments"],
+      });
     },
   });
 }

@@ -99,6 +99,190 @@
   .bg-beige.text-muted {
     color: var(--color-muted-strong)
   }
+
+  .splash {
+    --splash-exit: 800ms;
+    --stripe: 56.57px;
+    /* horizontal period of the 45 degree stripes: 40px * sqrt(2) */
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    background-color: var(--color-cream);
+    clip-path: circle(150% at 50% 50%);
+    transition: clip-path var(--splash-exit) cubic-bezier(0.7, 0, 0.2, 1);
+  }
+
+  .splash[data-phase='exit'] {
+    clip-path: circle(0% at 50% 50%);
+    pointer-events: none;
+  }
+
+  .splash-logo {
+    position: relative;
+    width: min(58vw, 36vh, 240px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    opacity: 0;
+    box-shadow: 0 18px 44px rgb(36 32 29 / 0.3);
+  }
+
+  .splash-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .splash-logo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 0.6) 50%, transparent 60%);
+    transform: translateX(-100%);
+  }
+
+  .splash-pole {
+    display: flex;
+    align-items: center;
+    width: min(70vw, 320px);
+  }
+
+  .splash-cap {
+    flex: none;
+    width: 10px;
+    height: 30px;
+    border-radius: 5px;
+    background-color: var(--color-burgundy)
+  }
+
+  .splash-tube {
+    position: relative;
+    flex: 1;
+    height: 20px;
+    overflow: hidden;
+    background-color: var(--color-beige);
+    border-block: 1px solid var(--color-line);
+  }
+
+  /* The bar is revealed by a clip, so the stripes never stretch. */
+  .splash-progress {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+
+  /* Wider than the tube by one stripe period, slid sideways in a loop: a smooth, seamless barber-pole spin. */
+  .splash-stripes {
+    position: absolute;
+    inset: 0 calc(-1 * var(--stripe)) 0 0;
+    background: repeating-linear-gradient(-45deg,
+        #0033A0 0 10px,
+        var(--color-cream) 10px 20px,
+        #C8102E 20px 30px,
+        var(--color-cream) 30px 40px);
+  }
+
+  .splash-skip {
+    position: absolute;
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 1px solid var(--color-burgundy);
+    border-radius: 999px;
+    background: none;
+    color: var(--color-burgundy);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .splash-skip:hover {
+    background-color: var(--color-burgundy);
+    color: var(--color-cream);
+  }
+
+  .splash-skip:focus-visible {
+    outline: 3px solid var(--color-espresso);
+    outline-offset: 2px;
+  }
+
+  /* Everything animates from "load" on and stays put during "exit". */
+  .splash:not([data-phase='wait']) .splash-logo {
+    animation: splash-in 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .splash:not([data-phase='wait']) .splash-logo::after {
+    animation: splash-shine 1100ms 900ms ease-in-out forwards;
+  }
+
+  .splash:not([data-phase='wait']) .splash-progress {
+    animation: splash-load 2600ms ease-in-out both;
+  }
+
+  .splash:not([data-phase='wait']) .splash-stripes {
+    animation: splash-spin 700ms linear infinite;
+  }
+
+  .splash-welcome {
+    opacity: 0;
+    transform: translateY(14px);
+    letter-spacing: 0.2em;
+    text-align: center;
+  }
+
+  .splash:not([data-phase="wait"]) .splash-welcome {
+    animation: welcome-reveal 900ms 450ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+  @keyframes welcome-reveal {
+    0% {
+      opacity: 0;
+      transform: translateY(14px);
+      letter-spacing: 0.2em;
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+      letter-spacing: 0.04em;
+    }
+  }
+
+  @keyframes splash-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes splash-shine {
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes splash-load {
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes splash-spin {
+    to {
+      transform: translateX(calc(-1 * var(--stripe)));
+    }
+  }
+
 }
 
 /* ------------------------------------------------------------------ */

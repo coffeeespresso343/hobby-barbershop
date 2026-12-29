@@ -14,7 +14,7 @@ const InfoStrip = () => {
 
   return (
     <section className="border-y border-line bg-beige">
-      <ul className="container-page grid grid-cols-2 gap-x-8 gap-y-3 py-5 sm:grid-cols-2 lg:flex lg:justify-between">
+      <ul className="container-page grid grid-cols-2 gap-x-8 gap-y-3 py-5 lg:flex lg:justify-between">
         {items.map((item) => (
           <li
             key={item}

@@ -19,6 +19,7 @@ export const queryKeys = {
   hours: ["shop", "hours"] as const,
   services: ["services"] as const,
   gallery: (limit?: number) => ["gallery", limit ?? "all"] as const,
+  upcomingClosures: ["closures", "upcoming"] as const,
 };
 
 const SHOP_STALE_MS = 5 * 60_000;
@@ -43,6 +44,7 @@ function toShopInfo(row: Row<"shop_settings">): ShopInfo {
     email: row.email,
     tiktokUrl: safeUrl(row.tiktok_url),
     facebookUrl: safeUrl(row.facebook_url),
+    telegramUrl: safeUrl(row.telegram_url),
     heroImageUrl: getMediaUrl(row.hero_image_path),
     aboutImageUrl: getMediaUrl(row.about_image_path),
     timezone: row.timezone,
@@ -60,6 +62,7 @@ export const fallbackShopInfo: ShopInfo = {
   email: "",
   tiktokUrl: null,
   facebookUrl: null,
+  telegramUrl: null,
   heroImageUrl: null,
   aboutImageUrl: null,
   timezone: "UTC",
@@ -72,7 +75,7 @@ async function fetchShopInfo() {
   const { data, error } = await supabase
     .from("shop_settings")
     .select(
-      "id,shop_name, city, address_line1, address_line2, phone, email, tiktok_url, facebook_url, hero_image_path, about_image_path, timezone, currency, booking_window_days, cancel_cutoff_minutes",
+      "id,shop_name, city, address_line1, address_line2, phone, email, tiktok_url, facebook_url, telegram_url, hero_image_path, about_image_path, timezone, currency, booking_window_days, cancel_cutoff_minutes",
     )
     .maybeSingle();
 
@@ -165,3 +168,26 @@ export function useShopInfo(): ShopInfo {
 }
 
 export const useCurrency = (): string => useShopInfo().currency;
+
+export interface UpcomingClosure {
+  startsOn: string;
+  endsOn: string;
+  reason: string;
+}
+
+/** Whole-shop closures that have not ended yet (holidays). Never barber days off. */
+export function useUpcomingClosures() {
+  return useQuery({
+    queryKey: queryKeys.upcomingClosures,
+    queryFn: async (): Promise<UpcomingClosure[]> => {
+      const { data, error } = await supabase.rpc("get_upcoming_closures");
+      if (error) throw error;
+      return (data ?? []).map((row) => ({
+        startsOn: row.starts_on,
+        endsOn: row.ends_on,
+        reason: row.reason,
+      }));
+    },
+    staleTime: SHOP_STALE_MS,
+  });
+}

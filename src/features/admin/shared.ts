@@ -11,6 +11,9 @@ export const ADMIN_KEYS = {
   hours: ["admin", "hours"] as const,
   settings: ["admin", "settings"] as const,
   gallery: ["admin", "gallery"] as const,
+  closures: ["admin", "closures"] as const,
+  walkIns: (from: string, to: string) =>
+    ["admin", "walk_ins", from, to] as const,
 };
 
 export function useRefreshAfterWrite() {
@@ -21,10 +24,11 @@ export function useRefreshAfterWrite() {
       queryClient.invalidateQueries({
         queryKey: ADMIN_KEYS.all,
       }),
-      ...["service", "barbers", "gallery", "shop", "slots"].map((key) =>
-        queryClient.invalidateQueries({
-          queryKey: [key],
-        }),
+      ...["service", "barbers", "gallery", "shop", "slots", "closures"].map(
+        (key) =>
+          queryClient.invalidateQueries({
+            queryKey: [key],
+          }),
       ),
     ]);
   };
