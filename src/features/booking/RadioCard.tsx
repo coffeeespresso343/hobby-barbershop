@@ -24,7 +24,7 @@ const RadioCard = ({
     <label
       className={cn(
         "relative block rounded-lg border transition-all duration-200",
-        "has-[:focus-visable]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visable]:outline-burgundy",
+        "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-burgundy",
         "active:-translate-y-0.5",
         checked ? "border-burgundy bg-beige" : "border-line bg-cream",
         disabled
