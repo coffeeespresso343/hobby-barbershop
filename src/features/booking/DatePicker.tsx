@@ -59,7 +59,7 @@ export function DatePicker({
                   checked={value === day.date}
                   disabled={closed}
                   onSelect={onChange}
-                  className="flex aspect-square min-h-11 items-center justify-center"
+                  className="flex aspect-square min-h-12 items-center justify-center"
                 >
                   <span className="sr-only">
                     {shortWeekDay(day.weekday)} {day.day} {month.label}

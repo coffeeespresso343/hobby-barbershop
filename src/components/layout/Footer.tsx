@@ -42,17 +42,17 @@ const Footer = () => {
             <h2 className={columnTitle}>Visit</h2>
             <address className={`${columnBody} not-italic`}>
               {shop.addressLines.map((line, index) => (
-                <p key={line} className="flex gap-1.5 items-center">
+                <p key={line} className="flex gap-2 items-center">
                   {index === 0 ? (
-                    <MapPin size={14} className="text-muted" />
+                    <MapPin size={16} className="text-gold" />
                   ) : (
-                    <BusFront size={14} className="text-muted" />
+                    <BusFront size={16} className="text-gold" />
                   )}
                   {line}
                 </p>
               ))}
-              <p className="pt-2 flex gap-1.5 items-center">
-                <Phone size={14} className="text-muted" />
+              <p className="pt-2 flex gap-2 items-center">
+                <Phone size={16} className="text-gold" />
                 {shop.phone ? (
                   <a
                     href={`tel:${telHref}`}
@@ -65,7 +65,7 @@ const Footer = () => {
                 )}
               </p>
               <p className="flex items-center justify-start gap-1.5">
-                <Mail size={14} className="shrink-0 text-muted" />
+                <Mail size={16} className="shrink-0 text-gold" />
                 {shop.email ? (
                   <a href={`mailto:${shop.email}`} className="break-all">
                     {shop.email}
@@ -79,8 +79,8 @@ const Footer = () => {
             <dl className={columnBody}>
               {hourLines.map((entry) => (
                 <div key={entry.days}>
-                  <dt className="text-cream flex items-center gap-1.5">
-                    <Clock size={14} className="text-muted" />
+                  <dt className="text-cream flex items-center gap-2">
+                    <Clock size={16} className="text-gold" />
                     {entry.days}
                   </dt>
                   <dd className="ml-5">{entry.hours}</dd>

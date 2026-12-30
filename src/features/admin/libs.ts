@@ -6,6 +6,7 @@ export const ADMIN_SECTIONS = [
   { id: "hours", label: "Hours" },
   { id: "days-off", label: "Days off" },
   { id: "gallery", label: "Gallery" },
+  { id: "users", label: "Users" },
   { id: "settings", label: "Settings" },
 ] as const;
 

@@ -8,6 +8,7 @@ import AdminGallery from "@/features/admin/gallery/AdminGallery";
 import AdminHours from "@/features/admin/hours/AdminHours";
 import { parseSection } from "@/features/admin/libs";
 import AdminSettings from "@/features/admin/settings/AdminSettings";
+import AdminUsers from "@/features/admin/users/AdminUsers";
 import AdminDaysOff from "@/features/closures/AdminDaysOff";
 import { lazy, Suspense } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -44,6 +45,7 @@ export const AdminPage = () => {
         {section === "hours" ? <AdminHours /> : null}
         {section === "days-off" ? <AdminDaysOff /> : null}
         {section === "gallery" ? <AdminGallery /> : null}
+        {section === "users" ? <AdminUsers /> : null}
         {section === "settings" ? <AdminSettings /> : null}
       </div>
     </section>

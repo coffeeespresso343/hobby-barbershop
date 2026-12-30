@@ -26,10 +26,10 @@ const RadioCard = ({
         "relative block rounded-lg border transition-all duration-200",
         "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-burgundy",
         "active:-translate-y-0.5",
-        checked ? "border-burgundy bg-beige" : "border-line bg-cream",
+        checked ? "border-burgundy bg-beige/60" : "border-line bg-cream",
         disabled
           ? "cursor-not-allowed opacity-40"
-          : "cursor-pointer hover:border-espresso/50",
+          : "cursor-pointer hover:border-espresso",
         className,
       )}
     >

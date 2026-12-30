@@ -34,10 +34,14 @@ export const AboutPage = () => {
       <section className="border-b border-line bg-beige py-20 md:py-28">
         <div className="container-page">
           <SectionLabel>The shop</SectionLabel>
-          <h1 className="display-lg mt-6 max-w-3xl">Sharp look. Sharp cut.</h1>
+          <h1 className="mt-6 font-display text-[clamp(3.25rem,6.5vw,6.25rem)] leading-[0.92] font-semibold tracking-[-0.01em] text-burgundy uppercase">
+            Sharp Look
+            <br />
+            <span className="text-espresso">Sharp Life.</span>
+          </h1>
           <p className="mt-6 max-w-xl text-muted">
             {shop.name} is an independent neighborhood barbershop
-            {shop.city ? ` in ${shop.city}` : ""}. A careful cut, a hot towel
+            {shop.city ? ` in ${shop.city}` : ""}. A careful cut, a good service
             and an honest chat.
           </p>
         </div>
@@ -127,24 +131,33 @@ export const AboutPage = () => {
                     src={barber.photoUrl}
                     alt={`Photo of ${barber.name}`}
                     label="No photo yet"
-                    className="aspect-[4/5] w-full"
+                    className="aspect-[4/5] w-full rounded-lg object-cover"
                   />
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <span className="display-md min-w-0 break-words">
+
+                  <div className="flex min-w-0 flex-col justify-between">
+                    <div>
+                      <span className="display-md block min-w-0 break-words leading-tight">
                         {barber.name}
                       </span>
 
+                      {barber.bio ? (
+                        <p className="mt-2.5 max-w-md text-sm leading-relaxed text-muted">
+                          {barber.bio}
+                        </p>
+                      ) : null}
+                    </div>
+
+                    <div className="mt-4 flex items-center justify-between border-t border-line/60 bg-beige/20 px-3.5 py-2">
+                      <span className="label-mono text-xs uppercase tracking-wider text-muted">
+                        {barber.isOwner ? "Founder & Barber" : "Barber"}
+                      </span>
+
                       {barber.isOwner && (
-                        <span className="inline-flex shrink-0 items-center rounded-full bg-burgundy/50 px-2.5 py-0.5 text-xs font-semibold tracking-wide text-espresso">
+                        <span className="label-mono rounded-sm bg-burgundy/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-burgundy">
                           Owner
                         </span>
                       )}
                     </div>
-
-                    {barber.bio ? (
-                      <p className="mt-3 max-w-md text-muted">{barber.bio}</p>
-                    ) : null}
                   </div>
                 </li>
               ))}

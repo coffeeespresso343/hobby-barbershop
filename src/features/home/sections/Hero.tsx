@@ -24,7 +24,7 @@ const Hero = ({ imageUrl }: HeroProps) => {
             <h1 className="mt-6 font-display text-[clamp(3.25rem,6.5vw,6.25rem)] leading-[0.92] font-semibold tracking-[-0.01em] text-cream uppercase">
               Sharp Look
               <br />
-              <span className="text-beige">Sharp Cut.</span>
+              <span className="text-beige">Sharp Life.</span>
             </h1>
           </Reveal>
 

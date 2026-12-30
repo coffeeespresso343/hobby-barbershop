@@ -180,17 +180,25 @@ const BookingFlow = () => {
                   setServiceId(id);
                   setSlot(null);
                 }}
-                className="p-5 pr-10"
+                className="p-0 overflow-hidden"
               >
-                <span className="flex items-baseline justify-between gap-4">
-                  <span className="display-md">{s.name}</span>
-                  <span className="font-display text-xl text-burgundy">
-                    {formatCurrency(s.price)}
+                <span className="block p-5 pr-12">
+                  <span className="display-md block">{s.name}</span>
+                  <span className="mt-1.5 block text-sm text-muted leading-relaxed">
+                    {s.description}
                   </span>
                 </span>
-                <span className="mt-1 block text-muted">{s.description}</span>
-                <span className="label-mono block mt-2 text-muted">
-                  {s.durationMinutes} min
+
+                <span className="flex items-center justify-between border-t border-muted/15 bg-muted/5 px-5 py-3 pr-12">
+                  <span className="label-mono text-xs uppercase tracking-wider text-muted">
+                    Duration:{" "}
+                    <span className="text-foreground">
+                      {s.durationMinutes} min
+                    </span>
+                  </span>
+                  <span className="font-display text-xl text-burgundy leading-none">
+                    {formatCurrency(s.price)}
+                  </span>
                 </span>
               </RadioCard>
             ))}

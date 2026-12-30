@@ -14,6 +14,11 @@ export const ADMIN_KEYS = {
   closures: ["admin", "closures"] as const,
   walkIns: (from: string, to: string) =>
     ["admin", "walk_ins", from, to] as const,
+
+  users: (search: string, role: string, page: number) =>
+    ["admin", "users", search, role, page] as const,
+  userAppointments: (userId: string) =>
+    ["admin", "user-appointments", userId] as const,
 };
 
 export function useRefreshAfterWrite() {

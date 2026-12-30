@@ -2,7 +2,6 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { ErrorNotice, LoadingRows } from "@/components/ui/AsyncState";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { zoneLabel } from "@/features/booking/time";
 import { groupBusinessHours, openStatus } from "@/features/shop/hours";
 import { cn } from "@/lib/cn";
 import {
@@ -22,12 +21,13 @@ export function VisitPage() {
   const hours = useBusinessHours();
 
   const address = [...shop.addressLines, shop.city].filter(Boolean);
-  // const mapsUrl = address.length
-  //   ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name}, ${address.join(", ")}`)}`
-  //   : null;
+  const mapsUrl = address.length
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name}, ${address.join(", ")}`)}`
+    : null;
 
   const mapsEmbedUrl =
-    "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d896.3129972236394!2d96.22842206898422!3d16.850794781035564!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2smm!4v1798550135976!5m2!1sen!2smm";
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2908.6255631888353!2d96.2285972!3d16.850979349999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30c1930b4d75c367%3A0x7f3afcd5fdf9452e!2sHobby%20Barbershop!5e1!3m2!1sen!2smm!4v1798631073073!5m2!1sen!2smm";
+
   const status = hours.data ? openStatus(hours.data, shop.timezone) : null;
 
   const social = [
@@ -95,7 +95,7 @@ export function VisitPage() {
                   Our address will be listed here soon.
                 </p>
               )}
-              {/* {mapsUrl ? (
+              {mapsUrl ? (
                 <a
                   href={mapsUrl}
                   target="_blank"
@@ -105,7 +105,7 @@ export function VisitPage() {
                   Open in Maps
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
-              ) : null} */}
+              ) : null}
               <div className="overflow-hidden mt-6 border rounded-2xl border-line bg-beige">
                 <iframe
                   title={`Location of ${shop.name}`}
@@ -229,9 +229,9 @@ export function VisitPage() {
                 </ul>
               </div>
             ) : null}
-            <p className="mt-4 text-sm text-muted">
+            {/* <p className="mt-4 text-sm text-muted">
               Times are local to the shop ({zoneLabel(shop.timezone)}).
-            </p>
+            </p> */}
             <ButtonLink to="/book" className="mt-10">
               Book a chair
             </ButtonLink>

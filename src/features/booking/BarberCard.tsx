@@ -3,24 +3,30 @@ import BarberAvatar from "./BarberAvatar";
 
 const BarberCard = ({ barber }: { barber: Barber }) => {
   return (
-    <div className="flex min-w-0 items-start gap-4">
-      <BarberAvatar name={barber.name ?? "-"} src={barber.photoUrl} />
+    <div className="min-w-0">
+      <div className="flex min-w-0 items-start gap-4">
+        <BarberAvatar name={barber.name ?? "-"} src={barber.photoUrl} />
 
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="display-md min-w-0 break-words">{barber.name}</span>
+        <div className="min-w-0 flex-1">
+          <span className="display-md block min-w-0 break-words leading-tight">
+            {barber.name}
+          </span>
 
-          {barber.isOwner && (
-            <span className="inline-flex shrink-0 items-center rounded-full bg-burgundy/50 px-2.5 py-0.5 text-xs font-semibold tracking-wide text-espresso">
-              Owner
-            </span>
+          {barber.bio && (
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">
+              {barber.bio}
+            </p>
           )}
         </div>
+      </div>
 
-        {barber.bio && (
-          <p className="mt-1 text-sm leading-relaxed text-muted">
-            {barber.bio}
-          </p>
+      <div className="mt-4 flex items-center justify-between border-t border-muted/15 pt-3">
+        <span className="label-mono text-xs uppercase tracking-wider text-muted">
+          {barber.isOwner ? "Shop Owner" : "Master Barber"}
+        </span>
+
+        {barber.isOwner && (
+          <span className="h-1.5 w-1.5 rounded-full bg-burgundy" />
         )}
       </div>
     </div>
